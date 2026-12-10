@@ -5,6 +5,7 @@ Every number in the write-up comes from here:
 """
 import json
 import statistics as st
+from datetime import datetime
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -31,7 +32,8 @@ def load_version(v):
         chats = [s for s in spans if (s.get("op") or "").startswith("gen_ai.chat")]
         tools = [s for s in spans if s.get("op") == "gen_ai.execute_tool"]
         agent = [s for s in spans if s.get("op") == "gen_ai.invoke_agent"]
-        dur = lambda s: (s["timestamp"] - s["start_timestamp"]) if s.get("timestamp") else 0.0  # noqa: E731
+        ts = lambda x: datetime.fromisoformat(x.replace("Z", "+00:00")).timestamp() if isinstance(x, str) else x  # noqa: E731
+        dur = lambda s: (ts(s["timestamp"]) - ts(s["start_timestamp"])) if s.get("timestamp") else 0.0  # noqa: E731
         in_tok = sum(int(span_data(s, "gen_ai.usage.input_tokens", 0) or 0) for s in chats)
         out_tok = sum(int(span_data(s, "gen_ai.usage.output_tokens", 0) or 0) for s in chats)
         q = QS[res["question"]]

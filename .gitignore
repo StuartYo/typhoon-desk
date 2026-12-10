@@ -5,3 +5,5 @@ __pycache__/
 runs/_scratch/
 *.gguf
 *.mp4
+runs/_smoke/
+runs/*.log

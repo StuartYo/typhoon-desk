@@ -17,7 +17,7 @@ from openai import OpenAI
 from .tools import TOOLS, TOOL_SPECS
 
 MODEL = os.environ.get("TD_MODEL", "qwen2.5-7b-instruct-q4_k_m")
-BASE_URL = os.environ.get("TD_BASE_URL", "http://127.0.0.1:8080/v1")
+BASE_URL = os.environ.get("TD_BASE_URL", "http://127.0.0.1:18080/v1")
 AGENT_NAME = "Typhoon Desk"
 VERDICTS = ("NO_WORK", "MAY_STAY_HOME", "WORK")
 
