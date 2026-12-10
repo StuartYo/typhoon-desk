@@ -1,0 +1,83 @@
+{
+ "question": "q07",
+ "run": 2,
+ "version": "v2",
+ "verdict": "WORK",
+ "steps": [
+  {
+   "tool": "lookup_place",
+   "args": {
+    "query": "Banqiao"
+   },
+   "result": {
+    "query": "Banqiao",
+    "matches": [
+     {
+      "county": "新北市",
+      "county_en": "New Taipei City",
+      "town": "板橋區",
+      "village": null,
+      "en": "Banqiao"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "lookup_place",
+   "args": {
+    "query": "Xinyi District, Taipei"
+   },
+   "result": {
+    "query": "Xinyi District, Taipei",
+    "matches": [
+     {
+      "county": "臺北市",
+      "county_en": "Taipei City",
+      "town": "信義區",
+      "village": null,
+      "en": "Xinyi District"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "check_work_day",
+   "args": {
+    "date": "2024-11-01",
+    "home": {
+     "county": "新北市",
+     "town": "板橋區"
+    },
+    "work": {
+     "county": "臺北市",
+     "town": "信義區"
+    },
+    "route": []
+   },
+   "result": {
+    "date": "2024-11-01",
+    "home": {
+     "county": "新北市",
+     "town": "板橋區",
+     "village": null
+    },
+    "work": {
+     "county": "臺北市",
+     "town": "信義區",
+     "village": null
+    },
+    "route": [],
+    "levels": {
+     "work": "open",
+     "home": "open",
+     "route": []
+    },
+    "verdict": "WORK",
+    "why": "no office closure at your workplace, home or commute route"
+   }
+  }
+ ],
+ "answer": "No closures are announced for your home, workplace, or commute route. VERDICT: WORK.",
+ "override": null,
+ "wall_s": 19.01
+}

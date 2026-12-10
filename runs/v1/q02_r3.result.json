@@ -1,0 +1,101 @@
+{
+ "question": "q02",
+ "run": 3,
+ "version": "v1",
+ "verdict": "MAY_STAY_HOME",
+ "steps": [
+  {
+   "tool": "lookup_place",
+   "args": {
+    "query": "Wulai"
+   },
+   "result": {
+    "query": "Wulai",
+    "matches": [
+     {
+      "county": "新北市",
+      "county_en": "New Taipei City",
+      "town": "烏來區",
+      "village": null,
+      "en": "Wulai"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "lookup_place",
+   "args": {
+    "query": "Da'an, Taipei"
+   },
+   "result": {
+    "query": "Da'an, Taipei",
+    "matches": [
+     {
+      "county": "臺北市",
+      "county_en": "Taipei City",
+      "town": "大安區",
+      "village": null,
+      "en": "Da'an"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_closures",
+   "args": {
+    "county": "新北市",
+    "date": "2024-11-01"
+   },
+   "result": {
+    "date": "2024-11-01",
+    "county": "新北市",
+    "county_status": "open",
+    "exceptions": [
+     {
+      "area": "烏來區",
+      "kind": "town",
+      "level": "work_and_class"
+     }
+    ],
+    "levels": {
+     "work_and_class": "offices and schools closed",
+     "class_only": "schools closed, offices open"
+    },
+    "note": "Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file."
+   }
+  },
+  {
+   "tool": "get_closures",
+   "args": {
+    "county": "台北市",
+    "date": "2024-11-01"
+   },
+   "result": {
+    "date": "2024-11-01",
+    "county": "臺北市",
+    "county_status": "open",
+    "exceptions": [
+     {
+      "area": "私立立人國際國民中小學（小學部）",
+      "kind": "school",
+      "level": "class_only"
+     }
+    ],
+    "levels": {
+     "work_and_class": "offices and schools closed",
+     "class_only": "schools closed, offices open"
+    },
+    "note": "Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file."
+   }
+  },
+  {
+   "tool": "get_labor_rule",
+   "args": {},
+   "result": {
+    "rule": "Taiwan Ministry of Labor, 'Guidelines on attendance and wages when natural disasters occur', point 6 (天然災害發生事業單位勞工出勤管理及工資給付要點 第6點, https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL049533). An employer may not treat absence as truancy, force the worker to use leave, cut attendance bonus or punish the worker when: (1) the head of the area where the worker WORKS has announced that offices are closed; (2) offices at the workplace are open, but the typhoon blocked traffic so the worker was late or could not come; (3) offices at the workplace are open, but the area where the worker LIVES, or an area the worker must pass through on the normal commute, has announced that offices are closed. Point 7: in these cases the employer is advised (not required) to keep paying wages. A 'class_only' closure closes schools only; offices stay open, so it does not count as an office closure."
+   }
+  }
+ ],
+ "answer": "From the official announcements:\n\n- Wulai (烏來區) in New Taipei City announced that offices and schools are closed on 2024-11-01.\n- Da'an (大安區) in Taipei City has only a 'class_only' closure, meaning schools are closed but offices are open.\n\nAccording to the Ministry of Labor's guidelines:\n\n1. If the head of the area where the worker works announces that offices are closed, the worker is not required to go to work.\n2. If the area where the worker lives, or an area the worker must pass through on the normal commute, has announced that offices are closed, the worker may stay home without penalty.\n\nSince the area where the worker lives (Wulai, New Taipei City) has announced that offices are closed, the worker may stay home without penalty.\n\nVERDICT: MAY_STAY_HOME",
+ "wall_s": 298.19
+}

@@ -1,0 +1,10 @@
+{
+ "question": "q07",
+ "run": 5,
+ "version": "no_tools",
+ "verdict": "MAY_STAY_HOME",
+ "steps": [],
+ "answer": "To determine if you have a day off due to a typhoon, we would need specific information about weather conditions and government announcements for that date. However, based on the general practice in Taiwan, if there is a typhoon warning and the government declares a work stoppage, then you would not need to go to work. \n\nVERDICT: MAY_STAY_HOME",
+ "override": null,
+ "wall_s": 9.07
+}

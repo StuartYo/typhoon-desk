@@ -12,14 +12,14 @@ ROOT = Path(__file__).resolve().parent.parent
 R = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
 QS = {q["id"]: q for q in json.loads((ROOT / "eval" / "questions.json").read_text(encoding="utf-8"))}
 
-COLORS = {"lookup_place": "#7c6cf0", "get_closures": "#e8a33d", "get_labor_rule": "#3fb6a8"}
+COLORS = {"lookup_place": "#7c6cf0", "get_closures": "#e8a33d", "get_labor_rule": "#3fb6a8", "check_work_day": "#5cc08a"}
 VERDICT_LABEL = {"NO_WORK": "No work", "MAY_STAY_HOME": "May stay home", "WORK": "Go to work", None: "No answer"}
 
 
 def cell(step):
     name = step.split("(")[0]
     arg = step[len(name) + 1:-1] if "(" in step else ""
-    short = {"lookup_place": "place", "get_closures": "closures", "get_labor_rule": "rule"}.get(name, name)
+    short = {"lookup_place": "place", "get_closures": "closures", "get_labor_rule": "rule", "check_work_day": "check_work_day"}.get(name, name)
     label = short + (f" {arg}" if arg else "")
     return f'<span class="c" style="--k:{COLORS.get(name, "#888")}">{html.escape(label)}</span>'
 
@@ -39,6 +39,11 @@ def table(v):
         for r in rs:
             steps = "".join(cell(s) for s in r["trajectory"]) or '<span class="none">no tool call</span>'
             mark = "ok" if r["correct"] else "bad"
+            if r.get("override"):
+                steps += f'<span class="c" style="--k:#ef6a6a">guard: model said {html.escape(str(r["override"]["model_said"]))}</span>'
+            err = sum(1 for t in r.get("tool_io", []) if '"error"' in (t[2] or ""))
+            if err:
+                steps += f'<span class="none">{err} tool error{"s" if err > 1 else ""}</span>'
             rows.append(f'<tr class="{mark}"><td class="run">run {r["run"]}</td><td class="steps">{steps}</td>'
                         f'<td class="v">{VERDICT_LABEL.get(r["verdict"], r["verdict"])}</td>'
                         f'<td class="num">{r["agent_s"]:.1f} s · {r["input_tokens"]:,} in</td></tr>')
@@ -47,9 +52,11 @@ def table(v):
 
 def summary_rows(versions):
     keys = [("accuracy", "Runs with the right answer", lambda s: f'{s["correct_runs"]}/{s["runs"]}'),
-            ("questions_all_runs_correct", "Questions right in all 5 runs", lambda s: f'{s["questions_all_runs_correct"]}/{s["questions"]}'),
-            ("questions_same_verdict_every_run", "Questions with the same answer in all 5 runs", lambda s: f'{s["questions_same_verdict_every_run"]}/{s["questions"]}'),
+            ("questions_all_runs_correct", "Questions right in every run", lambda s: f'{s["questions_all_runs_correct"]}/{s["questions"]}'),
+            ("questions_same_verdict_every_run", "Questions with the same answer in every run", lambda s: f'{s["questions_same_verdict_every_run"]}/{s["questions"]}'),
             ("tool_calls_mean", "Tool calls per run (mean)", lambda s: f'{s["tool_calls_mean"]}'),
+            ("chat_calls_mean", "Model calls per run (mean)", lambda s: f'{s["chat_calls_mean"]}'),
+            ("guard_overrides", "Verdicts replaced by the v2 guard", lambda s: f'{s["guard_overrides"]}'),
             ("input_tokens_mean", "Input tokens per run (mean)", lambda s: f'{s["input_tokens_mean"]:,}'),
             ("latency_s_median", "Seconds per run (median)", lambda s: f'{s["latency_s_median"]}')]
     head = "".join(f"<th>{html.escape(v)}</th>" for v in versions)
@@ -84,13 +91,14 @@ table{{border-collapse:collapse;width:100%}} td,th{{padding:5px 8px;text-align:l
 .c{{display:inline-block;padding:2px 7px;border-radius:4px;background:color-mix(in srgb,var(--k) 28%,transparent);border:1px solid var(--k);font-size:12px;white-space:nowrap}}
 .none{{color:var(--bad);font-size:12px}}
 tr.bad .v{{color:var(--bad);font-weight:600}} tr.ok .v{{color:var(--ok)}} .v{{width:130px;white-space:nowrap}}
-.legend{{display:flex;gap:6px;margin:8px 0 0}}
-@media (max-width:700px){{.exp{{float:none;display:block}} .num{{display:none}} .v{{width:auto}}}}
+.legend{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}} .foot{{color:var(--dim);font-size:12px;margin:6px 0 0;max-width:620px}}
+@media (max-width:700px){{.exp{{float:none;display:block}} .runs .num{{display:none}} .v{{width:auto}} .sum td,.sum th{{padding:5px 6px}}}}
 </style></head><body><main>
 <h1>Typhoon Desk: the same question, five runs each</h1>
 <p class="lead">Each row is one agent run, rebuilt from the spans Sentry received (gen_ai.execute_tool). A cell is one tool call; red rows gave the wrong answer.
-Model: Qwen2.5-7B-Instruct Q4_K_M on llama.cpp, temperature 0.7.</p>
+{html.escape(R.get("note", ""))}</p>
 {summary_rows(versions)}
+<p class="foot">Seconds are not a fair comparison between versions: v1 ran while the machine was busy with other jobs, v2 ran later when it was quieter.</p>
 <div class="legend">{legend}</div>
 {sections}
 </main></body></html>"""

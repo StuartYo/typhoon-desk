@@ -1,0 +1,10 @@
+{
+ "question": "q02",
+ "run": 4,
+ "version": "no_tools",
+ "verdict": "MAY_STAY_HOME",
+ "steps": [],
+ "answer": "Given that typhoons can significantly impact travel and safety, it's advisable to check the latest weather updates and government advisories for specific instructions. However, without specific announcements, it's generally safe to assume that you might not need to go to work if travel conditions are hazardous. \n\nVERDICT: MAY_STAY_HOME",
+ "override": null,
+ "wall_s": 10.67
+}

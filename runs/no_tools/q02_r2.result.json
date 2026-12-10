@@ -1,0 +1,10 @@
+{
+ "question": "q02",
+ "run": 2,
+ "version": "no_tools",
+ "verdict": "MAY_STAY_HOME",
+ "steps": [],
+ "answer": "If a typhoon is expected to hit on 2024-11-01, it's likely that travel and work policies will adjust to ensure safety. Typically, employers may allow flexible working arrangements or may cancel or postpone work based on the severity of the typhoon. It's best to check your company's policy and local government announcements.\n\nVERDICT: MAY_STAY_HOME",
+ "override": null,
+ "wall_s": 12.8
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1000px;height:420px;overflow:hidden;background:#14121f;font-family:"Segoe UI",sans-serif;color:#f2eee6}
+  .wrap{position:absolute;inset:0;padding:44px 52px}
+  h1{margin:0;font:700 58px/1.05 "Segoe UI";letter-spacing:-1px}
+  .sub{margin-top:12px;font:400 23px/1.35 "Segoe UI";color:#cfc8ba;max-width:520px}
+  .tag{position:absolute;left:52px;bottom:40px;font:600 15px "Consolas",monospace;color:#9d93b8;letter-spacing:.5px}
+  .runs{position:absolute;right:46px;top:46px;width:390px}
+  .row{display:flex;align-items:center;height:52px}
+  .lab{width:58px;font:600 14px Consolas;color:#9d93b8}
+  .bar{height:18px;border-radius:2px;margin-right:4px}
+  .t1{background:#6c5fc7}.t2{background:#e1567c}.t3{background:#f1b71c}.t4{background:#3fb8a0}
+  .x{font:700 19px Consolas;margin-left:10px;width:120px}
+  .ok{color:#3fb8a0}.bad{color:#e1567c}
+  .split{position:absolute;right:196px;top:34px;height:286px;border-left:2px dashed #e1567c}
+  .splitlab{position:absolute;right:120px;top:322px;font:600 14px Consolas;color:#e1567c}
+</style></head><body><div class="wrap">
+  <h1>Typhoon Desk</h1>
+  <div class="sub">One typhoon question, asked five times, three different answers. Sentry traces show the step where they split.</div>
+  <div class="tag">gen_ai.invoke_agent &gt; gen_ai.chat &gt; gen_ai.execute_tool</div>
+  <div class="runs">
+    <div class="row"><span class="lab">run 1</span><i class="bar t1" style="width:26px"></i><i class="bar t1" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t4" style="width:70px"></i><span class="x bad">WORK</span></div>
+    <div class="row"><span class="lab">run 2</span><i class="bar t1" style="width:26px"></i><i class="bar t1" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t4" style="width:70px"></i><span class="x ok">STAY HOME</span></div>
+    <div class="row"><span class="lab">run 3</span><i class="bar t1" style="width:26px"></i><i class="bar t1" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t4" style="width:70px"></i><span class="x ok">STAY HOME</span></div>
+    <div class="row"><span class="lab">run 4</span><i class="bar t1" style="width:26px"></i><i class="bar t1" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t2" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t4" style="width:70px"></i><span class="x ok">STAY HOME</span></div>
+    <div class="row"><span class="lab">run 5</span><i class="bar t1" style="width:26px"></i><i class="bar t1" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t3" style="width:26px"></i><i class="bar t4" style="width:70px"></i><span class="x bad">NO WORK</span></div>
+  </div>
+  <div class="split"></div><div class="splitlab">final chat span</div>
+</div></body></html>

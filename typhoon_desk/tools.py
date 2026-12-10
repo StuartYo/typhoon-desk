@@ -1,4 +1,6 @@
-"""The three tools Typhoon Desk can call, plus the rule that grades answers.
+"""The tools Typhoon Desk can call, plus the rule that grades answers.
+
+v1 uses lookup_place, get_closures and get_labor_rule. v2 adds check_work_day (see docs/FIX.md).
 
 The tools read two small JSON files in ./data. Nothing here talks to the network.
 """
@@ -66,6 +68,9 @@ def lookup_place(query: str) -> dict:
 
 def _county_key(county: str):
     c = _norm(county)
+    # v2: mixed names such as " Taipei市" (seen in a v1 trace) -> "taipei"
+    if c[-1:] in ("市", "縣") and c[:-1].isascii():
+        c = c[:-1].strip()
     for zh, en in COUNTY_EN.items():
         if _norm(zh) == c or _norm(en) == c or _norm(en.split(" (")[0]) == c:
             return zh
@@ -99,7 +104,49 @@ def get_labor_rule() -> dict:
     return {"rule": LABOR_RULE}
 
 
-TOOLS = {"lookup_place": lookup_place, "get_closures": get_closures, "get_labor_rule": get_labor_rule}
+def _place(p) -> dict:
+    """Accept {county, town, village} from the model; fix 台/臺 and English county names."""
+    if not isinstance(p, dict):
+        raise ValueError(f"place must be an object with county and town, got {p!r}")
+    county = _county_key(p.get("county", ""))
+    if county is None:
+        raise ValueError(f"unknown county {p.get('county')!r}")
+    town = (p.get("town") or "").replace("台", "臺").strip()
+    village = (p.get("village") or "").replace("台", "臺").strip() or None
+    if village and _norm(village) in ("無", "none", "null", "n/a", "-"):  # seen in a v2 trace: "village": "無" ("none")
+        village = None
+    known = [x for x in PLACES["places"] if x["county"] == county]
+    for x in known:  # English or short names from the model, e.g. "Wulai" or "Wulai District"
+        aliases = [x["town"]] + [_norm(e) for e in x["en"]]
+        if town == x["town"] or _norm(town).replace(" district", "").replace(" township", "") in aliases:
+            town = x["town"]
+            break
+    else:
+        if not any("\u4e00" <= ch <= "\u9fff" for ch in town):
+            raise ValueError(f"unknown town {p.get('town')!r} in {county}; pass the town exactly as lookup_place returned it")
+    return {"county": county, "town": town, "village": village}
+
+
+def check_work_day(date: str, home: dict, work: dict, route: list = None) -> dict:
+    """v2: apply Ministry of Labor point 6 in code instead of asking the model to do it."""
+    if date not in CLOSURES["dates"]:
+        return {"error": f"no announcements stored for {date}; stored dates: {sorted(CLOSURES['dates'])}"}
+    try:
+        h, w = _place(home), _place(work)
+        rs = [_place(r) for r in (route or [])]
+    except ValueError as e:
+        return {"error": str(e)}
+    levels = {"work": level_for(w, date), "home": level_for(h, date),
+              "route": [level_for(r, date) for r in rs]}
+    verdict = truth(h, w, rs, date)
+    why = {"NO_WORK": "offices are closed where you work (point 6, case 1)",
+           "MAY_STAY_HOME": "your workplace is open, but offices are closed where you live or on your commute (point 6, case 3)",
+           "WORK": "no office closure at your workplace, home or commute route"}[verdict]
+    return {"date": date, "home": h, "work": w, "route": rs, "levels": levels, "verdict": verdict, "why": why}
+
+
+TOOLS = {"lookup_place": lookup_place, "get_closures": get_closures, "get_labor_rule": get_labor_rule,
+         "check_work_day": check_work_day}
 
 TOOL_SPECS = [
     {"type": "function", "function": {
@@ -116,6 +163,19 @@ TOOL_SPECS = [
         "name": "get_labor_rule",
         "description": "Get the Ministry of Labor rule on when a worker may skip work because of a typhoon.",
         "parameters": {"type": "object", "properties": {}}}},
+]
+
+
+_PLACE = {"type": "object", "properties": {"county": {"type": "string"}, "town": {"type": "string"}, "village": {"type": "string"}}, "required": ["county", "town"]}
+TOOL_SPECS_V2 = TOOL_SPECS[:2] + [
+    {"type": "function", "function": {
+        "name": "check_work_day",
+        "description": "Apply the Ministry of Labor typhoon rule to official place names from lookup_place. Returns the verdict (NO_WORK, MAY_STAY_HOME or WORK) and the closure level for each place.",
+        "parameters": {"type": "object", "properties": {
+            "date": {"type": "string", "description": "YYYY-MM-DD"},
+            "home": _PLACE, "work": _PLACE,
+            "route": {"type": "array", "items": _PLACE, "description": "Areas the person must pass through on the commute; empty if none were mentioned."}},
+            "required": ["date", "home", "work"]}}},
 ]
 
 

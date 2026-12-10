@@ -1,0 +1,1334 @@
+{
+ "note": "Small sample: 2 questions x 5 runs per version (10 runs each). Local Qwen2.5-7B-Instruct Q4_K_M via llama.cpp, temperature 0.7.",
+ "sample": {
+  "v1": {
+   "questions": [
+    "q02",
+    "q07"
+   ],
+   "runs_per_question": {
+    "q02": 5,
+    "q07": 5
+   }
+  },
+  "v2": {
+   "questions": [
+    "q02",
+    "q07"
+   ],
+   "runs_per_question": {
+    "q02": 5,
+    "q07": 5
+   }
+  },
+  "no_tools": {
+   "questions": [
+    "q02",
+    "q07"
+   ],
+   "runs_per_question": {
+    "q02": 5,
+    "q07": 5
+   }
+  }
+ },
+ "versions": {
+  "v1": {
+   "runs": 10,
+   "questions": 2,
+   "correct_runs": 6,
+   "accuracy": 0.6,
+   "questions_all_runs_correct": 0,
+   "questions_same_verdict_every_run": 0,
+   "distinct_trajectories_per_question_mean": 2,
+   "no_verdict_runs": 0,
+   "tool_calls_mean": 4.5,
+   "chat_calls_mean": 2.4,
+   "input_tokens_mean": 1979,
+   "output_tokens_mean": 253,
+   "latency_s_median": 217.41,
+   "latency_s_p90": 409.24,
+   "questions_split_after_identical_tool_results": 2,
+   "model_time_share": 0.9999,
+   "cached_input_share": 0.754,
+   "tool_errors": 1,
+   "county_args_not_official": 5,
+   "get_closures_calls": 19,
+   "guard_overrides": 0,
+   "model_verdict_correct_before_guard": 6,
+   "wrong_by_expected": {
+    "MAY_STAY_HOME->WORK": 1,
+    "MAY_STAY_HOME->NO_WORK": 1,
+    "WORK->NO_WORK": 1,
+    "WORK->MAY_STAY_HOME": 1
+   }
+  },
+  "v2": {
+   "runs": 10,
+   "questions": 2,
+   "correct_runs": 10,
+   "accuracy": 1.0,
+   "questions_all_runs_correct": 2,
+   "questions_same_verdict_every_run": 2,
+   "distinct_trajectories_per_question_mean": 1,
+   "no_verdict_runs": 0,
+   "tool_calls_mean": 3,
+   "chat_calls_mean": 3,
+   "input_tokens_mean": 2852,
+   "output_tokens_mean": 163,
+   "latency_s_median": 24.19,
+   "latency_s_p90": 40.22,
+   "questions_split_after_identical_tool_results": 0,
+   "model_time_share": 0.999,
+   "cached_input_share": 0.872,
+   "tool_errors": 0,
+   "county_args_not_official": 0,
+   "get_closures_calls": 0,
+   "guard_overrides": 0,
+   "model_verdict_correct_before_guard": 10,
+   "wrong_by_expected": {}
+  },
+  "no_tools": {
+   "runs": 10,
+   "questions": 2,
+   "correct_runs": 6,
+   "accuracy": 0.6,
+   "questions_all_runs_correct": 1,
+   "questions_same_verdict_every_run": 1,
+   "distinct_trajectories_per_question_mean": 1,
+   "no_verdict_runs": 1,
+   "tool_calls_mean": 0,
+   "chat_calls_mean": 1,
+   "input_tokens_mean": 92,
+   "output_tokens_mean": 74,
+   "latency_s_median": 10.05,
+   "latency_s_p90": 12.79,
+   "questions_split_after_identical_tool_results": 1,
+   "model_time_share": 0.9994,
+   "cached_input_share": 0.849,
+   "tool_errors": 0,
+   "county_args_not_official": 0,
+   "get_closures_calls": 0,
+   "guard_overrides": 0,
+   "model_verdict_correct_before_guard": 6,
+   "wrong_by_expected": {
+    "WORK->None": 1,
+    "WORK->MAY_STAY_HOME": 3
+   }
+  }
+ },
+ "by_question": {
+  "v1": {
+   "q02": {
+    "expected": "MAY_STAY_HOME",
+    "runs": 5,
+    "correct_runs": 3,
+    "verdicts": {
+     "WORK": 1,
+     "MAY_STAY_HOME": 3,
+     "NO_WORK": 1
+    },
+    "distinct_tool_paths": 2,
+    "same_tool_results_different_verdict": true,
+    "first_divergence": "tool call 2",
+    "largest_group_identical_tool_results": {
+     "runs": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "verdicts": {
+      "WORK": 1,
+      "MAY_STAY_HOME": 2,
+      "NO_WORK": 1
+     },
+     "distinct_verdicts": 3
+    }
+   },
+   "q07": {
+    "expected": "WORK",
+    "runs": 5,
+    "correct_runs": 3,
+    "verdicts": {
+     "NO_WORK": 1,
+     "MAY_STAY_HOME": 1,
+     "WORK": 3
+    },
+    "distinct_tool_paths": 2,
+    "same_tool_results_different_verdict": true,
+    "first_divergence": "tool call 4",
+    "largest_group_identical_tool_results": {
+     "runs": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "verdicts": {
+      "MAY_STAY_HOME": 1,
+      "WORK": 3
+     },
+     "distinct_verdicts": 2
+    }
+   }
+  },
+  "v2": {
+   "q02": {
+    "expected": "MAY_STAY_HOME",
+    "runs": 5,
+    "correct_runs": 5,
+    "verdicts": {
+     "MAY_STAY_HOME": 5
+    },
+    "distinct_tool_paths": 5,
+    "same_tool_results_different_verdict": false,
+    "first_divergence": "tool call 2",
+    "largest_group_identical_tool_results": {
+     "runs": [
+      1
+     ],
+     "verdicts": {
+      "MAY_STAY_HOME": 1
+     },
+     "distinct_verdicts": 1
+    }
+   },
+   "q07": {
+    "expected": "WORK",
+    "runs": 5,
+    "correct_runs": 5,
+    "verdicts": {
+     "WORK": 5
+    },
+    "distinct_tool_paths": 1,
+    "same_tool_results_different_verdict": false,
+    "first_divergence": "none",
+    "largest_group_identical_tool_results": {
+     "runs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "verdicts": {
+      "WORK": 5
+     },
+     "distinct_verdicts": 1
+    }
+   }
+  },
+  "no_tools": {
+   "q02": {
+    "expected": "MAY_STAY_HOME",
+    "runs": 5,
+    "correct_runs": 5,
+    "verdicts": {
+     "MAY_STAY_HOME": 5
+    },
+    "distinct_tool_paths": 1,
+    "same_tool_results_different_verdict": false,
+    "first_divergence": "none",
+    "largest_group_identical_tool_results": {
+     "runs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "verdicts": {
+      "MAY_STAY_HOME": 5
+     },
+     "distinct_verdicts": 1
+    }
+   },
+   "q07": {
+    "expected": "WORK",
+    "runs": 5,
+    "correct_runs": 1,
+    "verdicts": {
+     "None": 1,
+     "WORK": 1,
+     "MAY_STAY_HOME": 3
+    },
+    "distinct_tool_paths": 1,
+    "same_tool_results_different_verdict": true,
+    "first_divergence": "final answer",
+    "largest_group_identical_tool_results": {
+     "runs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "verdicts": {
+      "None": 1,
+      "WORK": 1,
+      "MAY_STAY_HOME": 3
+     },
+     "distinct_verdicts": 3
+    }
+   }
+  }
+ },
+ "per_run": {
+  "v1": [
+   {
+    "question": "q02",
+    "run": 1,
+    "verdict": "WORK",
+    "expected": "MAY_STAY_HOME",
+    "correct": false,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "get_closures(新北市)",
+     "get_closures(台北市)",
+     "get_labor_rule"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Wulai\"}",
+      "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Da'an, Taipei\"}",
+      "{\"query\": \"Da'an, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"新北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"新北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"烏來區\", \"kind\": \"town\", \"level\": \"work_and_class\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"台北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"臺北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"私立立人國際國民中小學（小學部）\", \"kind\": \"school\", \"level\": \"class_only\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_labor_rule",
+      "{}",
+      "{\"rule\": \"Taiwan Ministry of Labor, 'Guidelines on attendance and wages when natural disasters occur', point 6 (天然災害發生事業單位勞工出勤管理及工資給付要點 第6點, https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL049533). An employer may not treat absence as truancy, force the worker to use leave, cut attendance bonus or punish the worker when: (1) the head of the area where the worker WORKS has announced that offices are closed; (2) offices at the workplace are open, but the typhoon blocked traffic so the worker was late or could not come; (3) offices at the workplace are open, but the area where the worker LIVES, or an area the worker must pass through on the normal commute, has announced that offices are closed. Point 7: in these cases the employer is advised (not required) to keep paying wages. A 'class_only' closure closes schools only; offices stay open, so it does not count as an office closure.\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 2,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "input_tokens": 1822,
+    "output_tokens": 241,
+    "cached_input_tokens": 1141,
+    "agent_s": 176.99,
+    "model_s": 176.86
+   },
+   {
+    "question": "q02",
+    "run": 2,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "get_closures(新北市)",
+     "get_closures(台北市)",
+     "get_labor_rule"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Wulai\"}",
+      "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Da'an, Taipei\"}",
+      "{\"query\": \"Da'an, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"新北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"新北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"烏來區\", \"kind\": \"town\", \"level\": \"work_and_class\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"台北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"臺北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"私立立人國際國民中小學（小學部）\", \"kind\": \"school\", \"level\": \"class_only\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_labor_rule",
+      "{}",
+      "{\"rule\": \"Taiwan Ministry of Labor, 'Guidelines on attendance and wages when natural disasters occur', point 6 (天然災害發生事業單位勞工出勤管理及工資給付要點 第6點, https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL049533). An employer may not treat absence as truancy, force the worker to use leave, cut attendance bonus or punish the worker when: (1) the head of the area where the worker WORKS has announced that offices are closed; (2) offices at the workplace are open, but the typhoon blocked traffic so the worker was late or could not come; (3) offices at the workplace are open, but the area where the worker LIVES, or an area the worker must pass through on the normal commute, has announced that offices are closed. Point 7: in these cases the employer is advised (not required) to keep paying wages. A 'class_only' closure closes schools only; offices stay open, so it does not count as an office closure.\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 2,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "input_tokens": 1822,
+    "output_tokens": 251,
+    "cached_input_tokens": 1178,
+    "agent_s": 102.3,
+    "model_s": 102.3
+   },
+   {
+    "question": "q02",
+    "run": 3,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "get_closures(新北市)",
+     "get_closures(台北市)",
+     "get_labor_rule"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Wulai\"}",
+      "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Da'an, Taipei\"}",
+      "{\"query\": \"Da'an, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"新北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"新北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"烏來區\", \"kind\": \"town\", \"level\": \"work_and_class\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"台北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"臺北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"私立立人國際國民中小學（小學部）\", \"kind\": \"school\", \"level\": \"class_only\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_labor_rule",
+      "{}",
+      "{\"rule\": \"Taiwan Ministry of Labor, 'Guidelines on attendance and wages when natural disasters occur', point 6 (天然災害發生事業單位勞工出勤管理及工資給付要點 第6點, https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL049533). An employer may not treat absence as truancy, force the worker to use leave, cut attendance bonus or punish the worker when: (1) the head of the area where the worker WORKS has announced that offices are closed; (2) offices at the workplace are open, but the typhoon blocked traffic so the worker was late or could not come; (3) offices at the workplace are open, but the area where the worker LIVES, or an area the worker must pass through on the normal commute, has announced that offices are closed. Point 7: in these cases the employer is advised (not required) to keep paying wages. A 'class_only' closure closes schools only; offices stay open, so it does not count as an office closure.\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 2,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "input_tokens": 1822,
+    "output_tokens": 320,
+    "cached_input_tokens": 1178,
+    "agent_s": 298.18,
+    "model_s": 298.18
+   },
+   {
+    "question": "q02",
+    "run": 4,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "get_closures(新北市)",
+     "get_closures( Taipei市)",
+     "get_labor_rule"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Wulai\"}",
+      "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Da'an\"}",
+      "{\"query\": \"Da'an\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"新北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"新北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"烏來區\", \"kind\": \"town\", \"level\": \"work_and_class\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \" Taipei市\", \"date\": \"2024-11-01\"}",
+      "{\"error\": \"unknown county ' Taipei市'. Use the official county name, e.g. 臺北市 or New Taipei City.\"}"
+     ],
+     [
+      "get_labor_rule",
+      "{}",
+      "{\"rule\": \"Taiwan Ministry of Labor, 'Guidelines on attendance and wages when natural disasters occur', point 6 (天然災害發生事業單位勞工出勤管理及工資給付要點 第6點, https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL049533). An employer may not treat absence as truancy, force the worker to use leave, cut attendance bonus or punish the worker when: (1) the head of the area where the worker WORKS has announced that offices are closed; (2) offices at the workplace are open, but the typhoon blocked traffic so the worker was late or could not come; (3) offices at the workplace are open, but the area where the worker LIVES, or an area the worker must pass through on the normal commute, has announced that offices are closed. Point 7: in these cases the employer is advised (not required) to keep paying wages. A 'class_only' closure closes schools only; offices stay open, so it does not count as an office closure.\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 2,
+    "tool_calls": 5,
+    "tool_errors": 1,
+    "input_tokens": 1714,
+    "output_tokens": 269,
+    "cached_input_tokens": 1176,
+    "agent_s": 48.14,
+    "model_s": 48.14
+   },
+   {
+    "question": "q02",
+    "run": 5,
+    "verdict": "NO_WORK",
+    "expected": "MAY_STAY_HOME",
+    "correct": false,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "get_closures(新北市)",
+     "get_closures(台北市)",
+     "get_labor_rule"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Wulai\"}",
+      "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Da'an, Taipei\"}",
+      "{\"query\": \"Da'an, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"新北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"新北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"烏來區\", \"kind\": \"town\", \"level\": \"work_and_class\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"台北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"臺北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"私立立人國際國民中小學（小學部）\", \"kind\": \"school\", \"level\": \"class_only\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_labor_rule",
+      "{}",
+      "{\"rule\": \"Taiwan Ministry of Labor, 'Guidelines on attendance and wages when natural disasters occur', point 6 (天然災害發生事業單位勞工出勤管理及工資給付要點 第6點, https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL049533). An employer may not treat absence as truancy, force the worker to use leave, cut attendance bonus or punish the worker when: (1) the head of the area where the worker WORKS has announced that offices are closed; (2) offices at the workplace are open, but the typhoon blocked traffic so the worker was late or could not come; (3) offices at the workplace are open, but the area where the worker LIVES, or an area the worker must pass through on the normal commute, has announced that offices are closed. Point 7: in these cases the employer is advised (not required) to keep paying wages. A 'class_only' closure closes schools only; offices stay open, so it does not count as an office closure.\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 2,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "input_tokens": 1822,
+    "output_tokens": 247,
+    "cached_input_tokens": 1178,
+    "agent_s": 44.81,
+    "model_s": 44.81
+   },
+   {
+    "question": "q07",
+    "run": 1,
+    "verdict": "NO_WORK",
+    "expected": "WORK",
+    "correct": false,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "get_closures(新北市)",
+     "get_labor_rule"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Banqiao\"}",
+      "{\"query\": \"Banqiao\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"板橋區\", \"village\": null, \"en\": \"Banqiao\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Xinyi District, Taipei\"}",
+      "{\"query\": \"Xinyi District, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"信義區\", \"village\": null, \"en\": \"Xinyi District\"}]}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"新北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"新北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"烏來區\", \"kind\": \"town\", \"level\": \"work_and_class\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_labor_rule",
+      "{}",
+      "{\"rule\": \"Taiwan Ministry of Labor, 'Guidelines on attendance and wages when natural disasters occur', point 6 (天然災害發生事業單位勞工出勤管理及工資給付要點 第6點, https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL049533). An employer may not treat absence as truancy, force the worker to use leave, cut attendance bonus or punish the worker when: (1) the head of the area where the worker WORKS has announced that offices are closed; (2) offices at the workplace are open, but the typhoon blocked traffic so the worker was late or could not come; (3) offices at the workplace are open, but the area where the worker LIVES, or an area the worker must pass through on the normal commute, has announced that offices are closed. Point 7: in these cases the employer is advised (not required) to keep paying wages. A 'class_only' closure closes schools only; offices stay open, so it does not count as an office closure.\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 2,
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "input_tokens": 1654,
+    "output_tokens": 262,
+    "cached_input_tokens": 1610,
+    "agent_s": 1005.49,
+    "model_s": 1005.35
+   },
+   {
+    "question": "q07",
+    "run": 2,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "WORK",
+    "correct": false,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "get_closures(新北市)",
+     "get_closures(臺北市)"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Banqiao\"}",
+      "{\"query\": \"Banqiao\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"板橋區\", \"village\": null, \"en\": \"Banqiao\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Xinyi District, Taipei\"}",
+      "{\"query\": \"Xinyi District, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"信義區\", \"village\": null, \"en\": \"Xinyi District\"}]}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"新北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"新北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"烏來區\", \"kind\": \"town\", \"level\": \"work_and_class\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"臺北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"臺北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"私立立人國際國民中小學（小學部）\", \"kind\": \"school\", \"level\": \"class_only\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "input_tokens": 2283,
+    "output_tokens": 225,
+    "cached_input_tokens": 1867,
+    "agent_s": 207.63,
+    "model_s": 207.63
+   },
+   {
+    "question": "q07",
+    "run": 3,
+    "verdict": "WORK",
+    "expected": "WORK",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "get_closures(新北市)",
+     "get_closures(臺北市)"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Banqiao\"}",
+      "{\"query\": \"Banqiao\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"板橋區\", \"village\": null, \"en\": \"Banqiao\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Xinyi District, Taipei\"}",
+      "{\"query\": \"Xinyi District, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"信義區\", \"village\": null, \"en\": \"Xinyi District\"}]}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"新北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"新北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"烏來區\", \"kind\": \"town\", \"level\": \"work_and_class\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"臺北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"臺北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"私立立人國際國民中小學（小學部）\", \"kind\": \"school\", \"level\": \"class_only\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "input_tokens": 2283,
+    "output_tokens": 240,
+    "cached_input_tokens": 1867,
+    "agent_s": 244.63,
+    "model_s": 244.63
+   },
+   {
+    "question": "q07",
+    "run": 4,
+    "verdict": "WORK",
+    "expected": "WORK",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "get_closures(新北市)",
+     "get_closures(臺北市)"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Banqiao\"}",
+      "{\"query\": \"Banqiao\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"板橋區\", \"village\": null, \"en\": \"Banqiao\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Xinyi District, Taipei\"}",
+      "{\"query\": \"Xinyi District, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"信義區\", \"village\": null, \"en\": \"Xinyi District\"}]}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"新北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"新北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"烏來區\", \"kind\": \"town\", \"level\": \"work_and_class\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"臺北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"臺北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"私立立人國際國民中小學（小學部）\", \"kind\": \"school\", \"level\": \"class_only\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "input_tokens": 2283,
+    "output_tokens": 252,
+    "cached_input_tokens": 1867,
+    "agent_s": 227.2,
+    "model_s": 227.2
+   },
+   {
+    "question": "q07",
+    "run": 5,
+    "verdict": "WORK",
+    "expected": "WORK",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "get_closures(新北市)",
+     "get_closures(臺北市)"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Banqiao\"}",
+      "{\"query\": \"Banqiao\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"板橋區\", \"village\": null, \"en\": \"Banqiao\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Xinyi District, Taipei\"}",
+      "{\"query\": \"Xinyi District, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"信義區\", \"village\": null, \"en\": \"Xinyi District\"}]}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"新北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"新北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"烏來區\", \"kind\": \"town\", \"level\": \"work_and_class\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ],
+     [
+      "get_closures",
+      "{\"county\": \"臺北市\", \"date\": \"2024-11-01\"}",
+      "{\"date\": \"2024-11-01\", \"county\": \"臺北市\", \"county_status\": \"open\", \"exceptions\": [{\"area\": \"私立立人國際國民中小學（小學部）\", \"kind\": \"school\", \"level\": \"class_only\"}], \"levels\": {\"work_and_class\": \"offices and schools closed\", \"class_only\": \"schools closed, offices open\"}, \"note\": \"Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file.\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "input_tokens": 2283,
+    "output_tokens": 224,
+    "cached_input_tokens": 1867,
+    "agent_s": 409.24,
+    "model_s": 409.24
+   }
+  ],
+  "v2": [
+   {
+    "question": "q02",
+    "run": 1,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "check_work_day"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Wulai\"}",
+      "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Da'an, Taipei\"}",
+      "{\"query\": \"Da'an, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}"
+     ],
+     [
+      "check_work_day",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"無\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"無\"}, \"route\": [{\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"無\"}, {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"無\"}]}",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"無\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"無\"}, \"route\": [{\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"無\"}, {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"無\"}], \"levels\": {\"work\": \"open\", \"home\": \"work_and_class\", \"route\": [\"work_and_class\", \"open\"]}, \"verdict\": \"MAY_STAY_HOME\", \"why\": \"your workplace is open, but offices are closed where you live or on your commute (point 6, case 3)\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 2937,
+    "output_tokens": 206,
+    "cached_input_tokens": 1852,
+    "agent_s": 67.46,
+    "model_s": 67.19
+   },
+   {
+    "question": "q02",
+    "run": 2,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "check_work_day"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Wulai\"}",
+      "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Da'an, Taipei\"}",
+      "{\"query\": \"Da'an, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}"
+     ],
+     [
+      "check_work_day",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"Da'an\"}, \"route\": [{\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}, {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"Da'an\"}]}",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"Da'an\"}, \"route\": [{\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}, {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"Da'an\"}], \"levels\": {\"work\": \"open\", \"home\": \"work_and_class\", \"route\": [\"work_and_class\", \"open\"]}, \"verdict\": \"MAY_STAY_HOME\", \"why\": \"your workplace is open, but offices are closed where you live or on your commute (point 6, case 3)\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 2949,
+    "output_tokens": 214,
+    "cached_input_tokens": 2609,
+    "agent_s": 32.35,
+    "model_s": 32.34
+   },
+   {
+    "question": "q02",
+    "run": 3,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "check_work_day"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Wulai\"}",
+      "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Da'an, Taipei\"}",
+      "{\"query\": \"Da'an, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}"
+     ],
+     [
+      "check_work_day",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\"}, \"route\": []}",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": null}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": null}, \"route\": [], \"levels\": {\"work\": \"open\", \"home\": \"work_and_class\", \"route\": []}, \"verdict\": \"MAY_STAY_HOME\", \"why\": \"your workplace is open, but offices are closed where you live or on your commute (point 6, case 3)\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 2822,
+    "output_tokens": 145,
+    "cached_input_tokens": 2543,
+    "agent_s": 40.22,
+    "model_s": 40.22
+   },
+   {
+    "question": "q02",
+    "run": 4,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "check_work_day"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Wulai\"}",
+      "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Da'an\"}",
+      "{\"query\": \"Da'an\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}"
+     ],
+     [
+      "check_work_day",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\"}, \"route\": []}",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": null}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": null}, \"route\": [], \"levels\": {\"work\": \"open\", \"home\": \"work_and_class\", \"route\": []}, \"verdict\": \"MAY_STAY_HOME\", \"why\": \"your workplace is open, but offices are closed where you live or on your commute (point 6, case 3)\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 2814,
+    "output_tokens": 144,
+    "cached_input_tokens": 2537,
+    "agent_s": 21.81,
+    "model_s": 21.81
+   },
+   {
+    "question": "q02",
+    "run": 5,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "check_work_day"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Wulai\"}",
+      "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Da'an, Taipei\"}",
+      "{\"query\": \"Da'an, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}"
+     ],
+     [
+      "check_work_day",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"Da'an\"}, \"route\": [{\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}]}",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"Da'an\"}, \"route\": [{\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}], \"levels\": {\"work\": \"open\", \"home\": \"work_and_class\", \"route\": [\"work_and_class\"]}, \"verdict\": \"MAY_STAY_HOME\", \"why\": \"your workplace is open, but offices are closed where you live or on your commute (point 6, case 3)\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 2898,
+    "output_tokens": 199,
+    "cached_input_tokens": 2585,
+    "agent_s": 26.32,
+    "model_s": 26.31
+   },
+   {
+    "question": "q07",
+    "run": 1,
+    "verdict": "WORK",
+    "expected": "WORK",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "check_work_day"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Banqiao\"}",
+      "{\"query\": \"Banqiao\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"板橋區\", \"village\": null, \"en\": \"Banqiao\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Xinyi District, Taipei\"}",
+      "{\"query\": \"Xinyi District, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"信義區\", \"village\": null, \"en\": \"Xinyi District\"}]}"
+     ],
+     [
+      "check_work_day",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"板橋區\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"信義區\"}, \"route\": []}",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"板橋區\", \"village\": null}, \"work\": {\"county\": \"臺北市\", \"town\": \"信義區\", \"village\": null}, \"route\": [], \"levels\": {\"work\": \"open\", \"home\": \"open\", \"route\": []}, \"verdict\": \"WORK\", \"why\": \"no office closure at your workplace, home or commute route\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 2820,
+    "output_tokens": 153,
+    "cached_input_tokens": 2518,
+    "agent_s": 22.97,
+    "model_s": 22.97
+   },
+   {
+    "question": "q07",
+    "run": 2,
+    "verdict": "WORK",
+    "expected": "WORK",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "check_work_day"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Banqiao\"}",
+      "{\"query\": \"Banqiao\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"板橋區\", \"village\": null, \"en\": \"Banqiao\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Xinyi District, Taipei\"}",
+      "{\"query\": \"Xinyi District, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"信義區\", \"village\": null, \"en\": \"Xinyi District\"}]}"
+     ],
+     [
+      "check_work_day",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"板橋區\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"信義區\"}, \"route\": []}",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"板橋區\", \"village\": null}, \"work\": {\"county\": \"臺北市\", \"town\": \"信義區\", \"village\": null}, \"route\": [], \"levels\": {\"work\": \"open\", \"home\": \"open\", \"route\": []}, \"verdict\": \"WORK\", \"why\": \"no office closure at your workplace, home or commute route\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 2820,
+    "output_tokens": 141,
+    "cached_input_tokens": 2557,
+    "agent_s": 18.99,
+    "model_s": 18.99
+   },
+   {
+    "question": "q07",
+    "run": 3,
+    "verdict": "WORK",
+    "expected": "WORK",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "check_work_day"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Banqiao\"}",
+      "{\"query\": \"Banqiao\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"板橋區\", \"village\": null, \"en\": \"Banqiao\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Xinyi District, Taipei\"}",
+      "{\"query\": \"Xinyi District, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"信義區\", \"village\": null, \"en\": \"Xinyi District\"}]}"
+     ],
+     [
+      "check_work_day",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"板橋區\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"信義區\"}, \"route\": []}",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"板橋區\", \"village\": null}, \"work\": {\"county\": \"臺北市\", \"town\": \"信義區\", \"village\": null}, \"route\": [], \"levels\": {\"work\": \"open\", \"home\": \"open\", \"route\": []}, \"verdict\": \"WORK\", \"why\": \"no office closure at your workplace, home or commute route\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 2820,
+    "output_tokens": 153,
+    "cached_input_tokens": 2557,
+    "agent_s": 20.1,
+    "model_s": 20.1
+   },
+   {
+    "question": "q07",
+    "run": 4,
+    "verdict": "WORK",
+    "expected": "WORK",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "check_work_day"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Banqiao\"}",
+      "{\"query\": \"Banqiao\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"板橋區\", \"village\": null, \"en\": \"Banqiao\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Xinyi District, Taipei\"}",
+      "{\"query\": \"Xinyi District, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"信義區\", \"village\": null, \"en\": \"Xinyi District\"}]}"
+     ],
+     [
+      "check_work_day",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"板橋區\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"信義區\"}, \"route\": []}",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"板橋區\", \"village\": null}, \"work\": {\"county\": \"臺北市\", \"town\": \"信義區\", \"village\": null}, \"route\": [], \"levels\": {\"work\": \"open\", \"home\": \"open\", \"route\": []}, \"verdict\": \"WORK\", \"why\": \"no office closure at your workplace, home or commute route\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 2820,
+    "output_tokens": 138,
+    "cached_input_tokens": 2557,
+    "agent_s": 19.85,
+    "model_s": 19.85
+   },
+   {
+    "question": "q07",
+    "run": 5,
+    "verdict": "WORK",
+    "expected": "WORK",
+    "correct": true,
+    "trajectory": [
+     "lookup_place",
+     "lookup_place",
+     "check_work_day"
+    ],
+    "tool_io": [
+     [
+      "lookup_place",
+      "{\"query\": \"Banqiao\"}",
+      "{\"query\": \"Banqiao\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"板橋區\", \"village\": null, \"en\": \"Banqiao\"}]}"
+     ],
+     [
+      "lookup_place",
+      "{\"query\": \"Xinyi District, Taipei\"}",
+      "{\"query\": \"Xinyi District, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"信義區\", \"village\": null, \"en\": \"Xinyi District\"}]}"
+     ],
+     [
+      "check_work_day",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"板橋區\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"信義區\"}, \"route\": []}",
+      "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"板橋區\", \"village\": null}, \"work\": {\"county\": \"臺北市\", \"town\": \"信義區\", \"village\": null}, \"route\": [], \"levels\": {\"work\": \"open\", \"home\": \"open\", \"route\": []}, \"verdict\": \"WORK\", \"why\": \"no office closure at your workplace, home or commute route\"}"
+     ]
+    ],
+    "override": null,
+    "chat_calls": 3,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 2820,
+    "output_tokens": 138,
+    "cached_input_tokens": 2557,
+    "agent_s": 25.41,
+    "model_s": 25.41
+   }
+  ],
+  "no_tools": [
+   {
+    "question": "q02",
+    "run": 1,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [],
+    "tool_io": [],
+    "override": null,
+    "chat_calls": 1,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "input_tokens": 91,
+    "output_tokens": 53,
+    "cached_input_tokens": 0,
+    "agent_s": 8.85,
+    "model_s": 8.78
+   },
+   {
+    "question": "q02",
+    "run": 2,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [],
+    "tool_io": [],
+    "override": null,
+    "chat_calls": 1,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "input_tokens": 91,
+    "output_tokens": 81,
+    "cached_input_tokens": 90,
+    "agent_s": 12.79,
+    "model_s": 12.79
+   },
+   {
+    "question": "q02",
+    "run": 3,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [],
+    "tool_io": [],
+    "override": null,
+    "chat_calls": 1,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "input_tokens": 91,
+    "output_tokens": 60,
+    "cached_input_tokens": 90,
+    "agent_s": 8.3,
+    "model_s": 8.3
+   },
+   {
+    "question": "q02",
+    "run": 4,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [],
+    "tool_io": [],
+    "override": null,
+    "chat_calls": 1,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "input_tokens": 91,
+    "output_tokens": 66,
+    "cached_input_tokens": 90,
+    "agent_s": 10.66,
+    "model_s": 10.66
+   },
+   {
+    "question": "q02",
+    "run": 5,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "MAY_STAY_HOME",
+    "correct": true,
+    "trajectory": [],
+    "tool_io": [],
+    "override": null,
+    "chat_calls": 1,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "input_tokens": 91,
+    "output_tokens": 51,
+    "cached_input_tokens": 90,
+    "agent_s": 10.46,
+    "model_s": 10.46
+   },
+   {
+    "question": "q07",
+    "run": 1,
+    "verdict": null,
+    "expected": "WORK",
+    "correct": false,
+    "trajectory": [],
+    "tool_io": [],
+    "override": null,
+    "chat_calls": 1,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "input_tokens": 93,
+    "output_tokens": 106,
+    "cached_input_tokens": 53,
+    "agent_s": 25.51,
+    "model_s": 25.51
+   },
+   {
+    "question": "q07",
+    "run": 2,
+    "verdict": "WORK",
+    "expected": "WORK",
+    "correct": true,
+    "trajectory": [],
+    "tool_io": [],
+    "override": null,
+    "chat_calls": 1,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "input_tokens": 93,
+    "output_tokens": 87,
+    "cached_input_tokens": 92,
+    "agent_s": 9.63,
+    "model_s": 9.63
+   },
+   {
+    "question": "q07",
+    "run": 3,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "WORK",
+    "correct": false,
+    "trajectory": [],
+    "tool_io": [],
+    "override": null,
+    "chat_calls": 1,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "input_tokens": 93,
+    "output_tokens": 97,
+    "cached_input_tokens": 92,
+    "agent_s": 12.01,
+    "model_s": 12.01
+   },
+   {
+    "question": "q07",
+    "run": 4,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "WORK",
+    "correct": false,
+    "trajectory": [],
+    "tool_io": [],
+    "override": null,
+    "chat_calls": 1,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "input_tokens": 93,
+    "output_tokens": 67,
+    "cached_input_tokens": 92,
+    "agent_s": 7.53,
+    "model_s": 7.53
+   },
+   {
+    "question": "q07",
+    "run": 5,
+    "verdict": "MAY_STAY_HOME",
+    "expected": "WORK",
+    "correct": false,
+    "trajectory": [],
+    "tool_io": [],
+    "override": null,
+    "chat_calls": 1,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "input_tokens": 93,
+    "output_tokens": 75,
+    "cached_input_tokens": 92,
+    "agent_s": 9.06,
+    "model_s": 9.06
+   }
+  ]
+ },
+ "text": {
+  "closed_areas": "18",
+  "sample_ids": "q02,q07",
+  "sample_size": "2",
+  "runs_per_question": "5",
+  "sample_note": "2 questions x 5 runs per version (10 runs each)",
+  "q02_v1_verdicts": "MAY_STAY_HOME 3 times, WORK once and NO_WORK once",
+  "q02_v1_group_runs": "1, 2, 3 and 5",
+  "q07_v1_verdicts": "WORK 3 times, NO_WORK once and MAY_STAY_HOME once",
+  "q07_v1_group_runs": "2, 3, 4 and 5",
+  "q02_v2_verdicts": "MAY_STAY_HOME 5 times",
+  "q02_v2_group_runs": "1",
+  "q07_v2_verdicts": "WORK 5 times",
+  "q07_v2_group_runs": "1, 2, 3, 4 and 5",
+  "q02_no_tools_verdicts": "MAY_STAY_HOME 5 times",
+  "q02_no_tools_group_runs": "1, 2, 3, 4 and 5",
+  "q07_no_tools_verdicts": "MAY_STAY_HOME 3 times, None once and WORK once",
+  "q07_no_tools_group_runs": "1, 2, 3, 4 and 5"
+ }
+}

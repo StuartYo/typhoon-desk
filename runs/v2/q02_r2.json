@@ -1,0 +1,313 @@
+{
+ "event_id": "e88842203a104c2a9ddc101fd6bb6edd",
+ "transaction": "ask q02",
+ "start_timestamp": "2026-12-10T21:30:04.025154Z",
+ "timestamp": "2026-12-10T21:30:36.370886Z",
+ "contexts": {
+  "trace": {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "80785f18212047c1",
+   "parent_span_id": null,
+   "op": "function",
+   "description": null,
+   "origin": "manual",
+   "dynamic_sampling_context": {
+    "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+    "sample_rand": "0.069566",
+    "environment": "v2",
+    "release": "typhoon-desk@v2",
+    "transaction": "ask q02",
+    "sample_rate": "1.0",
+    "sampled": "true"
+   },
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "typhoon_desk.verdict": "MAY_STAY_HOME"
+   }
+  },
+  "runtime": {
+   "name": "CPython",
+   "version": "3.12.10",
+   "build": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  }
+ },
+ "tags": {
+  "question": "q02",
+  "run": 2,
+  "version": "v2"
+ },
+ "spans": [
+  {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "9c8b0ecad867d559",
+   "parent_span_id": "80785f18212047c1",
+   "same_process_as_parent": true,
+   "op": "gen_ai.invoke_agent",
+   "description": "invoke_agent Typhoon Desk",
+   "start_timestamp": "2026-12-10T21:30:04.025154Z",
+   "timestamp": "2026-12-10T21:30:36.370584Z",
+   "origin": "manual",
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "Typhoon Desk",
+    "gen_ai.request.model": "qwen2.5-7b-instruct-q4_k_m",
+    "gen_ai.system_instructions": "You are Typhoon Desk. People in Taiwan ask whether they must go to work on a typhoon day.\nSteps:\n1. Call lookup_place for where the person lives, where they work, and any area they say they must pass through.\n2. Call check_work_day with the date and the official county and town (and village, if given) from lookup_place.\n3. Answer in under 80 words: say which places are closed, then copy the verdict from check_work_day.\nDo not apply the labor rule yourself. check_work_day already does it.\nIf a tool returns an error, fix the argument and call the tool again.\nEnd with one line: VERDICT: <the verdict check_work_day returned>.",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Your workplace is open, but offices are closed in Wulai and some areas along your commute. VERDICT: MAY_STAY_HOME.\"}]}]",
+    "typhoon_desk.verdict": "MAY_STAY_HOME",
+    "typhoon_desk.tool_calls": 3,
+    "gen_ai.conversation.id": "v2-q02-r2"
+   }
+  },
+  {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "9a1c5ebfdb33b917",
+   "parent_span_id": "9c8b0ecad867d559",
+   "same_process_as_parent": true,
+   "op": "gen_ai.chat",
+   "description": "chat qwen2.5-7b-instruct-q4_k_m",
+   "start_timestamp": "2026-12-10T21:30:04.025154Z",
+   "timestamp": "2026-12-10T21:30:08.881621Z",
+   "origin": "auto.ai.openai",
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "gen_ai.system": "openai",
+    "gen_ai.response.streaming": false,
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "qwen2.5-7b-instruct-q4_k_m",
+    "gen_ai.request.temperature": 0.7,
+    "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"lookup_place\", \"description\": \"Find the official county, town and village for a place name in Taiwan (Chinese or English).\", \"parameters\": {\"type\": \"object\", \"properties\": {\"query\": {\"type\": \"string\"}}, \"required\": [\"query\"]}}, {\"type\": \"function\", \"name\": \"get_closures\", \"description\": \"Get the official typhoon work/class suspension announcement for one county on one date (YYYY-MM-DD). Returns the county-wide status and any town, village or school exceptions.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\", \"description\": \"Official county or city name, e.g. \\u81fa\\u5317\\u5e02\"}, \"date\": {\"type\": \"string\", \"description\": \"YYYY-MM-DD\"}}, \"required\": [\"county\", \"date\"]}}, {\"type\": \"function\", \"name\": \"check_work_day\", \"description\": \"Apply the Ministry of Labor typhoon rule to official place names from lookup_place. Returns the verdict (NO_WORK, MAY_STAY_HOME or WORK) and the closure level for each place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"date\": {\"type\": \"string\", \"description\": \"YYYY-MM-DD\"}, \"home\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\"}, \"town\": {\"type\": \"string\"}, \"village\": {\"type\": \"string\"}}, \"required\": [\"county\", \"town\"]}, \"work\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\"}, \"town\": {\"type\": \"string\"}, \"village\": {\"type\": \"string\"}}, \"required\": [\"county\", \"town\"]}, \"route\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\"}, \"town\": {\"type\": \"string\"}, \"village\": {\"type\": \"string\"}}, \"required\": [\"county\", \"town\"]}, \"description\": \"Areas the person must pass through on the commute; empty if none were mentioned.\"}}, \"required\": [\"date\", \"home\", \"work\"]}}]",
+    "gen_ai.system_instructions": "[{\"type\": \"text\", \"content\": \"You are Typhoon Desk. People in Taiwan ask whether they must go to work on a typhoon day.\\nSteps:\\n1. Call lookup_place for where the person lives, where they work, and any area they say they must pass through.\\n2. Call check_work_day with the date and the official county and town (and village, if given) from lookup_place.\\n3. Answer in under 80 words: say which places are closed, then copy the verdict from check_work_day.\\nDo not apply the labor rule yourself. check_work_day already does it.\\nIf a tool returns an error, fix the argument and call the tool again.\\nEnd with one line: VERDICT: <the verdict check_work_day returned>.\"}]",
+    "gen_ai.request.messages": "[{\"role\": \"user\", \"content\": \"I live in Wulai and commute to my office in Da'an, Taipei. Do I have to go in on 2024-11-01?\"}]",
+    "gen_ai.response.model": "qwen2.5-7b-instruct-q4_k_m",
+    "gen_ai.response.text": "{\"content\": \"\", \"refusal\": \"None\", \"role\": \"assistant\", \"annotations\": \"None\", \"audio\": \"None\", \"function_call\": \"None\", \"tool_calls\": [{\"id\": \"3PsMPF9dszKwFYlVY0T9gAJdEedAu2SD\", \"function\": {\"arguments\": \"{\\\"query\\\": \\\"Wulai\\\"}\", \"name\": \"lookup_place\"}, \"type\": \"function\"}, {\"id\": \"neTBsKzLk7rM0gRfV4OGA9u3oGLscerS\", \"function\": {\"arguments\": \"{\\\"query\\\": \\\"Da'an, Taipei\\\"}\", \"name\": \"lookup_place\"}, \"type\": \"function\"}]}",
+    "gen_ai.usage.input_tokens": 752,
+    "gen_ai.usage.input_tokens.cached": 751,
+    "gen_ai.usage.output_tokens": 45,
+    "gen_ai.usage.total_tokens": 797,
+    "gen_ai.conversation.id": "v2-q02-r2"
+   }
+  },
+  {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "a466d0b960da2790",
+   "parent_span_id": "9a1c5ebfdb33b917",
+   "same_process_as_parent": true,
+   "op": "http.client",
+   "description": "POST http://127.0.0.1:18080/v1/chat/completions",
+   "start_timestamp": "2026-12-10T21:30:04.027157Z",
+   "timestamp": "2026-12-10T21:30:08.881057Z",
+   "origin": "auto.http.httpx2",
+   "status": "ok",
+   "tags": {
+    "http.status_code": "200",
+    "status": "ok"
+   },
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "http.method": "POST",
+    "url": "http://127.0.0.1:18080/v1/chat/completions",
+    "http.query": "",
+    "http.fragment": "",
+    "http.response.status_code": 200,
+    "reason": "OK",
+    "code.lineno": 113,
+    "code.namespace": "typhoon_desk.agent",
+    "code.filepath": "typhoon_desk\\agent.py",
+    "code.function": "ask"
+   }
+  },
+  {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "bc83ca694fcbf0f6",
+   "parent_span_id": "9c8b0ecad867d559",
+   "same_process_as_parent": true,
+   "op": "gen_ai.execute_tool",
+   "description": "execute_tool lookup_place",
+   "start_timestamp": "2026-12-10T21:30:08.882624Z",
+   "timestamp": "2026-12-10T21:30:08.882797Z",
+   "origin": "manual",
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.agent.name": "Typhoon Desk",
+    "gen_ai.tool.name": "lookup_place",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"query\": \"Wulai\"}",
+    "gen_ai.tool.call.result": "{\"query\": \"Wulai\", \"matches\": [{\"county\": \"新北市\", \"county_en\": \"New Taipei City\", \"town\": \"烏來區\", \"village\": null, \"en\": \"Wulai\"}]}",
+    "gen_ai.conversation.id": "v2-q02-r2"
+   }
+  },
+  {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "8dbfbdf701ef94cc",
+   "parent_span_id": "9c8b0ecad867d559",
+   "same_process_as_parent": true,
+   "op": "gen_ai.execute_tool",
+   "description": "execute_tool lookup_place",
+   "start_timestamp": "2026-12-10T21:30:08.882624Z",
+   "timestamp": "2026-12-10T21:30:08.882757Z",
+   "origin": "manual",
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.agent.name": "Typhoon Desk",
+    "gen_ai.tool.name": "lookup_place",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"query\": \"Da'an, Taipei\"}",
+    "gen_ai.tool.call.result": "{\"query\": \"Da'an, Taipei\", \"matches\": [{\"county\": \"臺北市\", \"county_en\": \"Taipei City\", \"town\": \"大安區\", \"village\": null, \"en\": \"Da'an\"}]}",
+    "gen_ai.conversation.id": "v2-q02-r2"
+   }
+  },
+  {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "b7e5926a2801ae33",
+   "parent_span_id": "9c8b0ecad867d559",
+   "same_process_as_parent": true,
+   "op": "gen_ai.chat",
+   "description": "chat qwen2.5-7b-instruct-q4_k_m",
+   "start_timestamp": "2026-12-10T21:30:08.882624Z",
+   "timestamp": "2026-12-10T21:30:29.969058Z",
+   "origin": "auto.ai.openai",
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "gen_ai.system": "openai",
+    "gen_ai.response.streaming": false,
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "qwen2.5-7b-instruct-q4_k_m",
+    "gen_ai.request.temperature": 0.7,
+    "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"lookup_place\", \"description\": \"Find the official county, town and village for a place name in Taiwan (Chinese or English).\", \"parameters\": {\"type\": \"object\", \"properties\": {\"query\": {\"type\": \"string\"}}, \"required\": [\"query\"]}}, {\"type\": \"function\", \"name\": \"get_closures\", \"description\": \"Get the official typhoon work/class suspension announcement for one county on one date (YYYY-MM-DD). Returns the county-wide status and any town, village or school exceptions.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\", \"description\": \"Official county or city name, e.g. \\u81fa\\u5317\\u5e02\"}, \"date\": {\"type\": \"string\", \"description\": \"YYYY-MM-DD\"}}, \"required\": [\"county\", \"date\"]}}, {\"type\": \"function\", \"name\": \"check_work_day\", \"description\": \"Apply the Ministry of Labor typhoon rule to official place names from lookup_place. Returns the verdict (NO_WORK, MAY_STAY_HOME or WORK) and the closure level for each place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"date\": {\"type\": \"string\", \"description\": \"YYYY-MM-DD\"}, \"home\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\"}, \"town\": {\"type\": \"string\"}, \"village\": {\"type\": \"string\"}}, \"required\": [\"county\", \"town\"]}, \"work\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\"}, \"town\": {\"type\": \"string\"}, \"village\": {\"type\": \"string\"}}, \"required\": [\"county\", \"town\"]}, \"route\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\"}, \"town\": {\"type\": \"string\"}, \"village\": {\"type\": \"string\"}}, \"required\": [\"county\", \"town\"]}, \"description\": \"Areas the person must pass through on the commute; empty if none were mentioned.\"}}, \"required\": [\"date\", \"home\", \"work\"]}}]",
+    "gen_ai.system_instructions": "[{\"type\": \"text\", \"content\": \"You are Typhoon Desk. People in Taiwan ask whether they must go to work on a typhoon day.\\nSteps:\\n1. Call lookup_place for where the person lives, where they work, and any area they say they must pass through.\\n2. Call check_work_day with the date and the official county and town (and village, if given) from lookup_place.\\n3. Answer in under 80 words: say which places are closed, then copy the verdict from check_work_day.\\nDo not apply the labor rule yourself. check_work_day already does it.\\nIf a tool returns an error, fix the argument and call the tool again.\\nEnd with one line: VERDICT: <the verdict check_work_day returned>.\"}]",
+    "gen_ai.request.messages": "[{\"role\": \"user\", \"content\": \"I live in Wulai and commute to my office in Da'an, Taipei. Do I have to go in on 2024-11-01?\"}, {\"content\": \"\", \"role\": \"assistant\", \"tool_calls\": [{\"id\": \"3PsMPF9dszKwFYlVY0T9gAJdEedAu2SD\", \"function\": {\"arguments\": \"{\\\"query\\\": \\\"Wulai\\\"}\", \"name\": \"lookup_place\"}, \"type\": \"function\"}, {\"id\": \"neTBsKzLk7rM0gRfV4OGA9u3oGLscerS\", \"function\": {\"arguments\": \"{\\\"query\\\": \\\"Da'an, Taipei\\\"}\", \"name\": \"lookup_place\"}, \"type\": \"function\"}]}, {\"role\": \"tool\", \"tool_call_id\": \"3PsMPF9dszKwFYlVY0T9gAJdEedAu2SD\", \"content\": \"{\\\"query\\\": \\\"Wulai\\\", \\\"matches\\\": [{\\\"county\\\": \\\"\\u65b0\\u5317\\u5e02\\\", \\\"county_en\\\": \\\"New Taipei City\\\", \\\"town\\\": \\\"\\u70cf\\u4f86\\u5340\\\", \\\"village\\\": null, \\\"en\\\": \\\"Wulai\\\"}]}\"}, {\"role\": \"tool\", \"tool_call_id\": \"neTBsKzLk7rM0gRfV4OGA9u3oGLscerS\", \"content\": \"{\\\"query\\\": \\\"Da'an, Taipei\\\", \\\"matches\\\": [{\\\"county\\\": \\\"\\u81fa\\u5317\\u5e02\\\", \\\"county_en\\\": \\\"Taipei City\\\", \\\"town\\\": \\\"\\u5927\\u5b89\\u5340\\\", \\\"village\\\": null, \\\"en\\\": \\\"Da'an\\\"}]}\"}]",
+    "gen_ai.response.model": "qwen2.5-7b-instruct-q4_k_m",
+    "gen_ai.response.text": "{\"content\": \"\", \"refusal\": \"None\", \"role\": \"assistant\", \"annotations\": \"None\", \"audio\": \"None\", \"function_call\": \"None\", \"tool_calls\": {\"id\": \"binUO6ToDJEfZ5DAzwrlPKUNAbANF4g3\", \"function\": {\"arguments\": \"{\\\"date\\\": \\\"2024-11-01\\\", \\\"home\\\": {\\\"county\\\": \\\"\\u65b0\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u70cf\\u4f86\\u5340\\\", \\\"village\\\": \\\"Wulai\\\"}, \\\"work\\\": {\\\"county\\\": \\\"\\u81fa\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u5927\\u5b89\\u5340\\\", \\\"village\\\": \\\"Da'an\\\"}, \\\"route\\\": [{\\\"county\\\": \\\"\\u65b0\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u70cf\\u4f86\\u5340\\\", \\\"village\\\": \\\"Wulai\\\"}, {\\\"county\\\": \\\"\\u81fa\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u5927\\u5b89\\u5340\\\", \\\"village\\\": \\\"Da'an\\\"}]}\", \"name\": \"check_work_day\"}, \"type\": \"function\"}}",
+    "gen_ai.usage.input_tokens": 924,
+    "gen_ai.usage.input_tokens.cached": 796,
+    "gen_ai.usage.output_tokens": 139,
+    "gen_ai.usage.total_tokens": 1063,
+    "gen_ai.conversation.id": "v2-q02-r2"
+   }
+  },
+  {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "a8f579731039801a",
+   "parent_span_id": "b7e5926a2801ae33",
+   "same_process_as_parent": true,
+   "op": "http.client",
+   "description": "POST http://127.0.0.1:18080/v1/chat/completions",
+   "start_timestamp": "2026-12-10T21:30:08.885149Z",
+   "timestamp": "2026-12-10T21:30:29.968468Z",
+   "origin": "auto.http.httpx2",
+   "status": "ok",
+   "tags": {
+    "http.status_code": "200",
+    "status": "ok"
+   },
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "http.method": "POST",
+    "url": "http://127.0.0.1:18080/v1/chat/completions",
+    "http.query": "",
+    "http.fragment": "",
+    "http.response.status_code": 200,
+    "reason": "OK",
+    "code.lineno": 113,
+    "code.namespace": "typhoon_desk.agent",
+    "code.filepath": "typhoon_desk\\agent.py",
+    "code.function": "ask"
+   }
+  },
+  {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "ba9168ff33e04d70",
+   "parent_span_id": "9c8b0ecad867d559",
+   "same_process_as_parent": true,
+   "op": "gen_ai.execute_tool",
+   "description": "execute_tool check_work_day",
+   "start_timestamp": "2026-12-10T21:30:29.969452Z",
+   "timestamp": "2026-12-10T21:30:29.969578Z",
+   "origin": "manual",
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.agent.name": "Typhoon Desk",
+    "gen_ai.tool.name": "check_work_day",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"Da'an\"}, \"route\": [{\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}, {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"Da'an\"}]}",
+    "gen_ai.tool.call.result": "{\"date\": \"2024-11-01\", \"home\": {\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}, \"work\": {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"Da'an\"}, \"route\": [{\"county\": \"新北市\", \"town\": \"烏來區\", \"village\": \"Wulai\"}, {\"county\": \"臺北市\", \"town\": \"大安區\", \"village\": \"Da'an\"}], \"levels\": {\"work\": \"open\", \"home\": \"work_and_class\", \"route\": [\"work_and_class\", \"open\"]}, \"verdict\": \"MAY_STAY_HOME\", \"why\": \"your workplace is open, but offices are closed where you live or on your commute (point 6, case 3)\"}",
+    "gen_ai.conversation.id": "v2-q02-r2"
+   }
+  },
+  {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "b7c0bdb3b8dcbbdd",
+   "parent_span_id": "9c8b0ecad867d559",
+   "same_process_as_parent": true,
+   "op": "gen_ai.chat",
+   "description": "chat qwen2.5-7b-instruct-q4_k_m",
+   "start_timestamp": "2026-12-10T21:30:29.969452Z",
+   "timestamp": "2026-12-10T21:30:36.371076Z",
+   "origin": "auto.ai.openai",
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "gen_ai.system": "openai",
+    "gen_ai.response.streaming": false,
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "qwen2.5-7b-instruct-q4_k_m",
+    "gen_ai.request.temperature": 0.7,
+    "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"lookup_place\", \"description\": \"Find the official county, town and village for a place name in Taiwan (Chinese or English).\", \"parameters\": {\"type\": \"object\", \"properties\": {\"query\": {\"type\": \"string\"}}, \"required\": [\"query\"]}}, {\"type\": \"function\", \"name\": \"get_closures\", \"description\": \"Get the official typhoon work/class suspension announcement for one county on one date (YYYY-MM-DD). Returns the county-wide status and any town, village or school exceptions.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\", \"description\": \"Official county or city name, e.g. \\u81fa\\u5317\\u5e02\"}, \"date\": {\"type\": \"string\", \"description\": \"YYYY-MM-DD\"}}, \"required\": [\"county\", \"date\"]}}, {\"type\": \"function\", \"name\": \"check_work_day\", \"description\": \"Apply the Ministry of Labor typhoon rule to official place names from lookup_place. Returns the verdict (NO_WORK, MAY_STAY_HOME or WORK) and the closure level for each place.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"date\": {\"type\": \"string\", \"description\": \"YYYY-MM-DD\"}, \"home\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\"}, \"town\": {\"type\": \"string\"}, \"village\": {\"type\": \"string\"}}, \"required\": [\"county\", \"town\"]}, \"work\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\"}, \"town\": {\"type\": \"string\"}, \"village\": {\"type\": \"string\"}}, \"required\": [\"county\", \"town\"]}, \"route\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"county\": {\"type\": \"string\"}, \"town\": {\"type\": \"string\"}, \"village\": {\"type\": \"string\"}}, \"required\": [\"county\", \"town\"]}, \"description\": \"Areas the person must pass through on the commute; empty if none were mentioned.\"}}, \"required\": [\"date\", \"home\", \"work\"]}}]",
+    "gen_ai.system_instructions": "[{\"type\": \"text\", \"content\": \"You are Typhoon Desk. People in Taiwan ask whether they must go to work on a typhoon day.\\nSteps:\\n1. Call lookup_place for where the person lives, where they work, and any area they say they must pass through.\\n2. Call check_work_day with the date and the official county and town (and village, if given) from lookup_place.\\n3. Answer in under 80 words: say which places are closed, then copy the verdict from check_work_day.\\nDo not apply the labor rule yourself. check_work_day already does it.\\nIf a tool returns an error, fix the argument and call the tool again.\\nEnd with one line: VERDICT: <the verdict check_work_day returned>.\"}]",
+    "gen_ai.request.messages": "[{\"role\": \"user\", \"content\": \"I live in Wulai and commute to my office in Da'an, Taipei. Do I have to go in on 2024-11-01?\"}, {\"content\": \"\", \"role\": \"assistant\", \"tool_calls\": [{\"id\": \"3PsMPF9dszKwFYlVY0T9gAJdEedAu2SD\", \"function\": {\"arguments\": \"{\\\"query\\\": \\\"Wulai\\\"}\", \"name\": \"lookup_place\"}, \"type\": \"function\"}, {\"id\": \"neTBsKzLk7rM0gRfV4OGA9u3oGLscerS\", \"function\": {\"arguments\": \"{\\\"query\\\": \\\"Da'an, Taipei\\\"}\", \"name\": \"lookup_place\"}, \"type\": \"function\"}]}, {\"role\": \"tool\", \"tool_call_id\": \"3PsMPF9dszKwFYlVY0T9gAJdEedAu2SD\", \"content\": \"{\\\"query\\\": \\\"Wulai\\\", \\\"matches\\\": [{\\\"county\\\": \\\"\\u65b0\\u5317\\u5e02\\\", \\\"county_en\\\": \\\"New Taipei City\\\", \\\"town\\\": \\\"\\u70cf\\u4f86\\u5340\\\", \\\"village\\\": null, \\\"en\\\": \\\"Wulai\\\"}]}\"}, {\"role\": \"tool\", \"tool_call_id\": \"neTBsKzLk7rM0gRfV4OGA9u3oGLscerS\", \"content\": \"{\\\"query\\\": \\\"Da'an, Taipei\\\", \\\"matches\\\": [{\\\"county\\\": \\\"\\u81fa\\u5317\\u5e02\\\", \\\"county_en\\\": \\\"Taipei City\\\", \\\"town\\\": \\\"\\u5927\\u5b89\\u5340\\\", \\\"village\\\": null, \\\"en\\\": \\\"Da'an\\\"}]}\"}, {\"content\": \"\", \"role\": \"assistant\", \"tool_calls\": [{\"id\": \"binUO6ToDJEfZ5DAzwrlPKUNAbANF4g3\", \"function\": {\"arguments\": \"{\\\"date\\\": \\\"2024-11-01\\\", \\\"home\\\": {\\\"county\\\": \\\"\\u65b0\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u70cf\\u4f86\\u5340\\\", \\\"village\\\": \\\"Wulai\\\"}, \\\"work\\\": {\\\"county\\\": \\\"\\u81fa\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u5927\\u5b89\\u5340\\\", \\\"village\\\": \\\"Da'an\\\"}, \\\"route\\\": [{\\\"county\\\": \\\"\\u65b0\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u70cf\\u4f86\\u5340\\\", \\\"village\\\": \\\"Wulai\\\"}, {\\\"county\\\": \\\"\\u81fa\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u5927\\u5b89\\u5340\\\", \\\"village\\\": \\\"Da'an\\\"}]}\", \"name\": \"check_work_day\"}, \"type\": \"function\"}]}, {\"role\": \"tool\", \"tool_call_id\": \"binUO6ToDJEfZ5DAzwrlPKUNAbANF4g3\", \"content\": \"{\\\"date\\\": \\\"2024-11-01\\\", \\\"home\\\": {\\\"county\\\": \\\"\\u65b0\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u70cf\\u4f86\\u5340\\\", \\\"village\\\": \\\"Wulai\\\"}, \\\"work\\\": {\\\"county\\\": \\\"\\u81fa\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u5927\\u5b89\\u5340\\\", \\\"village\\\": \\\"Da'an\\\"}, \\\"route\\\": [{\\\"county\\\": \\\"\\u65b0\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u70cf\\u4f86\\u5340\\\", \\\"village\\\": \\\"Wulai\\\"}, {\\\"county\\\": \\\"\\u81fa\\u5317\\u5e02\\\", \\\"town\\\": \\\"\\u5927\\u5b89\\u5340\\\", \\\"village\\\": \\\"Da'an\\\"}], \\\"levels\\\": {\\\"work\\\": \\\"open\\\", \\\"home\\\": \\\"work_and_class\\\", \\\"route\\\": [\\\"work_and_class\\\", \\\"open\\\"]}, \\\"verdict\\\": \\\"MAY_STAY_HOME\\\", \\\"why\\\": \\\"your workplace is open, but offices are closed where you live or on your commute (point 6, case 3)\\\"}\"}]",
+    "gen_ai.response.model": "qwen2.5-7b-instruct-q4_k_m",
+    "gen_ai.response.text": "{\"content\": \"Your workplace is open, but offices are closed in Wulai and some areas along your commute. VERDICT: MAY_STAY_HOME.\", \"refusal\": \"None\", \"role\": \"assistant\", \"annotations\": \"None\", \"audio\": \"None\", \"function_call\": \"None\", \"tool_calls\": \"None\"}",
+    "gen_ai.usage.input_tokens": 1273,
+    "gen_ai.usage.input_tokens.cached": 1062,
+    "gen_ai.usage.output_tokens": 30,
+    "gen_ai.usage.total_tokens": 1303,
+    "gen_ai.conversation.id": "v2-q02-r2"
+   }
+  },
+  {
+   "trace_id": "dac28aaea4cb464d9d5f623098c8adb7",
+   "span_id": "8a36fdf26dcd319c",
+   "parent_span_id": "b7c0bdb3b8dcbbdd",
+   "same_process_as_parent": true,
+   "op": "http.client",
+   "description": "POST http://127.0.0.1:18080/v1/chat/completions",
+   "start_timestamp": "2026-12-10T21:30:29.972452Z",
+   "timestamp": "2026-12-10T21:30:36.370306Z",
+   "origin": "auto.http.httpx2",
+   "status": "ok",
+   "tags": {
+    "http.status_code": "200",
+    "status": "ok"
+   },
+   "data": {
+    "thread.id": "29184",
+    "thread.name": "MainThread",
+    "http.method": "POST",
+    "url": "http://127.0.0.1:18080/v1/chat/completions",
+    "http.query": "",
+    "http.fragment": "",
+    "http.response.status_code": 200,
+    "reason": "OK",
+    "code.lineno": 113,
+    "code.namespace": "typhoon_desk.agent",
+    "code.filepath": "typhoon_desk\\agent.py",
+    "code.function": "ask"
+   }
+  }
+ ],
+ "release": "typhoon-desk@v2",
+ "environment": "v2"
+}

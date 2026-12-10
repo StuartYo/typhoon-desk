@@ -1,0 +1,10 @@
+{
+ "question": "q07",
+ "run": 4,
+ "version": "no_tools",
+ "verdict": "MAY_STAY_HOME",
+ "steps": [],
+ "answer": "To determine if you have a day off due to a typhoon, I would need the specific weather conditions and announcements made by the Central Weather Bureau and the government for that date. As of the information provided, I cannot definitively say whether it will be a typhoon day off. \n\nVERDICT: MAY_STAY_HOME",
+ "override": null,
+ "wall_s": 7.55
+}

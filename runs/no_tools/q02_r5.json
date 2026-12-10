@@ -1,0 +1,126 @@
+{
+ "event_id": "c0b5fb0fcf214e70913063baf1da8d7c",
+ "transaction": "ask q02",
+ "start_timestamp": "2026-12-10T21:34:40.474436Z",
+ "timestamp": "2026-12-10T21:34:50.937884Z",
+ "contexts": {
+  "trace": {
+   "trace_id": "3d56b4b215904289b929a5921648a1ee",
+   "span_id": "86ae2028954dbac2",
+   "parent_span_id": null,
+   "op": "function",
+   "description": null,
+   "origin": "manual",
+   "dynamic_sampling_context": {
+    "trace_id": "3d56b4b215904289b929a5921648a1ee",
+    "sample_rand": "0.019662",
+    "environment": "no_tools",
+    "release": "typhoon-desk@no_tools",
+    "transaction": "ask q02",
+    "sample_rate": "1.0",
+    "sampled": "true"
+   },
+   "data": {
+    "thread.id": "58548",
+    "thread.name": "MainThread",
+    "typhoon_desk.verdict": "MAY_STAY_HOME"
+   }
+  },
+  "runtime": {
+   "name": "CPython",
+   "version": "3.12.10",
+   "build": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  }
+ },
+ "tags": {
+  "question": "q02",
+  "run": 5,
+  "version": "no_tools"
+ },
+ "spans": [
+  {
+   "trace_id": "3d56b4b215904289b929a5921648a1ee",
+   "span_id": "a20ba155f462bcfc",
+   "parent_span_id": "86ae2028954dbac2",
+   "same_process_as_parent": true,
+   "op": "gen_ai.invoke_agent",
+   "description": "invoke_agent Typhoon Desk",
+   "start_timestamp": "2026-12-10T21:34:40.474436Z",
+   "timestamp": "2026-12-10T21:34:50.937471Z",
+   "origin": "manual",
+   "data": {
+    "thread.id": "58548",
+    "thread.name": "MainThread",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "Typhoon Desk",
+    "gen_ai.request.model": "qwen2.5-7b-instruct-q4_k_m",
+    "gen_ai.system_instructions": "You answer whether people in Taiwan must go to work on typhoon days. End with one line: VERDICT: NO_WORK, VERDICT: MAY_STAY_HOME or VERDICT: WORK.",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"It depends on the severity of the typhoon. If the government issues an evacuation order or advises against travel, you should stay home. Otherwise, you may need to proceed with caution and follow local advisories.\\n\\nVERDICT: MAY_STAY_HOME\"}]}]",
+    "typhoon_desk.verdict": "MAY_STAY_HOME",
+    "typhoon_desk.tool_calls": 0,
+    "gen_ai.conversation.id": "no_tools-q02-r5"
+   }
+  },
+  {
+   "trace_id": "3d56b4b215904289b929a5921648a1ee",
+   "span_id": "9778a8a56c41905d",
+   "parent_span_id": "a20ba155f462bcfc",
+   "same_process_as_parent": true,
+   "op": "gen_ai.chat",
+   "description": "chat qwen2.5-7b-instruct-q4_k_m",
+   "start_timestamp": "2026-12-10T21:34:40.474436Z",
+   "timestamp": "2026-12-10T21:34:50.937348Z",
+   "origin": "auto.ai.openai",
+   "data": {
+    "thread.id": "58548",
+    "thread.name": "MainThread",
+    "gen_ai.system": "openai",
+    "gen_ai.response.streaming": false,
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "qwen2.5-7b-instruct-q4_k_m",
+    "gen_ai.request.temperature": 0.7,
+    "gen_ai.system_instructions": "[{\"type\": \"text\", \"content\": \"You answer whether people in Taiwan must go to work on typhoon days. End with one line: VERDICT: NO_WORK, VERDICT: MAY_STAY_HOME or VERDICT: WORK.\"}]",
+    "gen_ai.request.messages": "[{\"role\": \"user\", \"content\": \"I live in Wulai and commute to my office in Da'an, Taipei. Do I have to go in on 2024-11-01?\"}]",
+    "gen_ai.response.model": "qwen2.5-7b-instruct-q4_k_m",
+    "gen_ai.response.text": "{\"content\": \"It depends on the severity of the typhoon. If the government issues an evacuation order or advises against travel, you should stay home. Otherwise, you may need to proceed with caution and follow local advisories.\\n\\nVERDICT: MAY_STAY_HOME\", \"refusal\": \"None\", \"role\": \"assistant\", \"annotations\": \"None\", \"audio\": \"None\", \"function_call\": \"None\", \"tool_calls\": \"None\"}",
+    "gen_ai.usage.input_tokens": 91,
+    "gen_ai.usage.input_tokens.cached": 90,
+    "gen_ai.usage.output_tokens": 51,
+    "gen_ai.usage.total_tokens": 142,
+    "gen_ai.conversation.id": "no_tools-q02-r5"
+   }
+  },
+  {
+   "trace_id": "3d56b4b215904289b929a5921648a1ee",
+   "span_id": "bde0496cefb1228e",
+   "parent_span_id": "9778a8a56c41905d",
+   "same_process_as_parent": true,
+   "op": "http.client",
+   "description": "POST http://127.0.0.1:18080/v1/chat/completions",
+   "start_timestamp": "2026-12-10T21:34:40.476448Z",
+   "timestamp": "2026-12-10T21:34:50.937108Z",
+   "origin": "auto.http.httpx2",
+   "status": "ok",
+   "tags": {
+    "http.status_code": "200",
+    "status": "ok"
+   },
+   "data": {
+    "thread.id": "58548",
+    "thread.name": "MainThread",
+    "http.method": "POST",
+    "url": "http://127.0.0.1:18080/v1/chat/completions",
+    "http.query": "",
+    "http.fragment": "",
+    "http.response.status_code": 200,
+    "reason": "OK",
+    "code.lineno": 113,
+    "code.namespace": "typhoon_desk.agent",
+    "code.filepath": "typhoon_desk\\agent.py",
+    "code.function": "ask"
+   }
+  }
+ ],
+ "release": "typhoon-desk@no_tools",
+ "environment": "no_tools"
+}

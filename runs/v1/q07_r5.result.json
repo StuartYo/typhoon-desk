@@ -1,0 +1,95 @@
+{
+ "question": "q07",
+ "run": 5,
+ "version": "v1",
+ "verdict": "WORK",
+ "steps": [
+  {
+   "tool": "lookup_place",
+   "args": {
+    "query": "Banqiao"
+   },
+   "result": {
+    "query": "Banqiao",
+    "matches": [
+     {
+      "county": "新北市",
+      "county_en": "New Taipei City",
+      "town": "板橋區",
+      "village": null,
+      "en": "Banqiao"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "lookup_place",
+   "args": {
+    "query": "Xinyi District, Taipei"
+   },
+   "result": {
+    "query": "Xinyi District, Taipei",
+    "matches": [
+     {
+      "county": "臺北市",
+      "county_en": "Taipei City",
+      "town": "信義區",
+      "village": null,
+      "en": "Xinyi District"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_closures",
+   "args": {
+    "county": "新北市",
+    "date": "2024-11-01"
+   },
+   "result": {
+    "date": "2024-11-01",
+    "county": "新北市",
+    "county_status": "open",
+    "exceptions": [
+     {
+      "area": "烏來區",
+      "kind": "town",
+      "level": "work_and_class"
+     }
+    ],
+    "levels": {
+     "work_and_class": "offices and schools closed",
+     "class_only": "schools closed, offices open"
+    },
+    "note": "Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file."
+   }
+  },
+  {
+   "tool": "get_closures",
+   "args": {
+    "county": "臺北市",
+    "date": "2024-11-01"
+   },
+   "result": {
+    "date": "2024-11-01",
+    "county": "臺北市",
+    "county_status": "open",
+    "exceptions": [
+     {
+      "area": "私立立人國際國民中小學（小學部）",
+      "kind": "school",
+      "level": "class_only"
+     }
+    ],
+    "levels": {
+     "work_and_class": "offices and schools closed",
+     "class_only": "schools closed, offices open"
+    },
+    "note": "Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file."
+   }
+  }
+ ],
+ "answer": "Based on the information from the official announcements:\n\n- For New Taipei City (Banqiao), the town of U Levine has offices and schools closed due to the typhoon.\n- For Taipei City (Xinyi District), some schools are closed, but offices remain open.\n\nSince you live in Banqiao and your workplace is in Xinyi District, Taipei, and neither of these locations has a closure announcement affecting offices or schools, you are expected to work.\n\nVERDICT: WORK.",
+ "override": null,
+ "wall_s": 409.26
+}

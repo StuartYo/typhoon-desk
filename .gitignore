@@ -7,3 +7,6 @@ runs/_scratch/
 *.mp4
 runs/_smoke/
 runs/*.log
+runs/_ask/
+video/build/
+*.wav

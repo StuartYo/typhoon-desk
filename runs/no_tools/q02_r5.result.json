@@ -1,0 +1,10 @@
+{
+ "question": "q02",
+ "run": 5,
+ "version": "no_tools",
+ "verdict": "MAY_STAY_HOME",
+ "steps": [],
+ "answer": "It depends on the severity of the typhoon. If the government issues an evacuation order or advises against travel, you should stay home. Otherwise, you may need to proceed with caution and follow local advisories.\n\nVERDICT: MAY_STAY_HOME",
+ "override": null,
+ "wall_s": 10.48
+}

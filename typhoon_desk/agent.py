@@ -14,7 +14,7 @@ import time
 import sentry_sdk
 from openai import OpenAI
 
-from .tools import TOOLS, TOOL_SPECS
+from .tools import TOOLS, TOOL_SPECS, TOOL_SPECS_V2
 
 MODEL = os.environ.get("TD_MODEL", "qwen2.5-7b-instruct-q4_k_m")
 BASE_URL = os.environ.get("TD_BASE_URL", "http://127.0.0.1:18080/v1")
@@ -30,14 +30,24 @@ NO_WORK = offices at the workplace are closed. MAY_STAY_HOME = the workplace is 
 or must pass through on the commute is closed, so they may stay home without penalty. WORK = none of these are closed."""
 
 # v2 is written after reading the v1 traces; see docs/FIX.md for what changed and why.
-SYSTEM_V2 = SYSTEM_V1
+# In v1 the five runs of q02 made the same tool calls and got the same tool results,
+# then split in the last gen_ai.chat span, where the model applies the labor rule in prose.
+# v2 moves that rule into code (check_work_day) and keeps the model on place names.
+SYSTEM_V2 = """You are Typhoon Desk. People in Taiwan ask whether they must go to work on a typhoon day.
+Steps:
+1. Call lookup_place for where the person lives, where they work, and any area they say they must pass through.
+2. Call check_work_day with the date and the official county and town (and village, if given) from lookup_place.
+3. Answer in under 80 words: say which places are closed, then copy the verdict from check_work_day.
+Do not apply the labor rule yourself. check_work_day already does it.
+If a tool returns an error, fix the argument and call the tool again.
+End with one line: VERDICT: <the verdict check_work_day returned>."""
 
 CONFIG = {
-    "v1": {"system": SYSTEM_V1, "temperature": 0.7, "tools": True},
-    "v2": {"system": SYSTEM_V2, "temperature": 0.7, "tools": True},
+    "v1": {"system": SYSTEM_V1, "temperature": 0.7, "tools": TOOL_SPECS},
+    "v2": {"system": SYSTEM_V2, "temperature": 0.7, "tools": TOOL_SPECS_V2, "guard": True},
     "no_tools": {"system": "You answer whether people in Taiwan must go to work on typhoon days. "
                  "End with one line: VERDICT: NO_WORK, VERDICT: MAY_STAY_HOME or VERDICT: WORK.",
-                 "temperature": 0.7, "tools": False},
+                 "temperature": 0.7, "tools": None},
 }
 
 _client = None
@@ -99,7 +109,7 @@ def ask(question: str, version: str = "v1", max_steps: int = 8, seed=None):
             if seed is not None:
                 kwargs["seed"] = seed
             if cfg["tools"]:
-                kwargs["tools"] = TOOL_SPECS
+                kwargs["tools"] = cfg["tools"]
             resp = client().chat.completions.create(**kwargs)
             msg = resp.choices[0].message
             calls = msg.tool_calls or []
@@ -117,8 +127,21 @@ def ask(question: str, version: str = "v1", max_steps: int = 8, seed=None):
                 steps.append({"tool": c.function.name, "args": args, "result": json.loads(out)})
                 messages.append({"role": "tool", "tool_call_id": c.id, "content": out})
         verdict = parse_verdict(answer)
+        override = None
+        if cfg.get("guard"):
+            # The code verdict wins. If the model wrote something else, keep a record in the trace.
+            checked = [s["result"].get("verdict") for s in steps
+                       if s["tool"] == "check_work_day" and isinstance(s["result"], dict) and s["result"].get("verdict")]
+            if checked and verdict != checked[-1]:
+                override = {"model_said": verdict or "NONE", "code_said": checked[-1]}
+                agent_span.set_data("typhoon_desk.verdict_override", json.dumps(override))
+                sentry_sdk.add_breadcrumb(category="typhoon_desk", message="model verdict replaced by check_work_day",
+                                          data=override, level="warning")
+                verdict = checked[-1]
+            elif not checked:
+                agent_span.set_data("typhoon_desk.check_work_day_missing", True)
         agent_span.set_data("gen_ai.output.messages", json.dumps(
             [{"role": "assistant", "parts": [{"type": "text", "content": answer}]}], ensure_ascii=False))
         agent_span.set_data("typhoon_desk.verdict", verdict or "NONE")
         agent_span.set_data("typhoon_desk.tool_calls", len(steps))
-    return {"answer": answer, "verdict": verdict, "steps": steps}
+    return {"answer": answer, "verdict": verdict, "steps": steps, "override": override}

@@ -1,0 +1,10 @@
+{
+ "question": "q07",
+ "run": 3,
+ "version": "no_tools",
+ "verdict": "MAY_STAY_HOME",
+ "steps": [],
+ "answer": "To determine if you have a day off due to a typhoon on November 1, 2024, I would need the specific weather conditions and announcements from the authorities in Taiwan on that date. Generally, if a typhoon is expected to significantly impact the area, the government may declare a day off for work and schools. Without the specific announcement for that date, I cannot confirm if you will have a day off. \n\nVERDICT: MAY_STAY_HOME",
+ "override": null,
+ "wall_s": 12.02
+}

@@ -56,7 +56,7 @@ def main():
                 tx.set_data("typhoon_desk.verdict", res["verdict"] or "NONE")
             dt = time.time() - t0
             meta = {"question": q["id"], "run": r, "version": a.version, "verdict": res["verdict"],
-                    "steps": res["steps"], "answer": res["answer"], "wall_s": round(dt, 2)}
+                    "steps": res["steps"], "answer": res["answer"], "override": res.get("override"), "wall_s": round(dt, 2)}
             (outdir / f"{q['id']}_r{r}.result.json").write_text(
                 json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"{q['id']} r{r} {res['verdict']} tools={[s['tool'] for s in res['steps']]} {dt:.1f}s", flush=True)

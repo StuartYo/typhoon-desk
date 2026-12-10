@@ -1,0 +1,10 @@
+{
+ "question": "q02",
+ "run": 1,
+ "version": "no_tools",
+ "verdict": "MAY_STAY_HOME",
+ "steps": [],
+ "answer": "It depends on the official announcement from the government regarding the typhoon's impact. If a typhoon warning is issued, you may be advised to stay home or work remotely. Always check the latest updates from reliable sources.\n\nVERDICT: MAY_STAY_HOME",
+ "override": null,
+ "wall_s": 8.87
+}

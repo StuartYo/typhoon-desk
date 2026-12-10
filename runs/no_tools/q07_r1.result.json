@@ -1,0 +1,10 @@
+{
+ "question": "q07",
+ "run": 1,
+ "version": "no_tools",
+ "verdict": null,
+ "steps": [],
+ "answer": "To determine if you have a day off due to a typhoon, you would need to check the official announcements from the Central Weather Bureau or the Taipei City Government for the specific date of 2024-11-01. If a typhoon is severe enough to declare a typhoon day off, both Banqiao and Xinyi District would follow the same policy. \n\nWithout specific information for that date, I cannot definitively say. \n\nVERDICT: CHECK_OFFICIAL ANNOUNCEMENTS.",
+ "override": null,
+ "wall_s": 25.53
+}

@@ -42,5 +42,6 @@ def init(version: str):
         release=f"typhoon-desk@{version}",
         environment=version,
         before_send_transaction=_before_send_transaction,
+        server_name="typhoon-desk-local",  # keep the machine name out of shared traces
     )
     return {"dsn": bool(dsn), "spotlight": spotlight}

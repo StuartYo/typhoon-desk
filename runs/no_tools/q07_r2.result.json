@@ -1,0 +1,10 @@
+{
+ "question": "q07",
+ "run": 2,
+ "version": "no_tools",
+ "verdict": "WORK",
+ "steps": [],
+ "answer": "To determine if you have to go to work on a typhoon day, you would need to check the specific typhoon warnings issued by the Central Weather Bureau for that date. As of the information available, there are no specific typhoon warnings for November 1, 2024, so based on the typical criteria for typhoon-related closures, you would likely have to go to work.\n\nVERDICT: WORK.",
+ "override": null,
+ "wall_s": 9.64
+}
