@@ -37,54 +37,63 @@ def main():
     nc, na, nco = closed_areas()
     pick = next(r for r in sorted(R["per_run"]["v1"], key=lambda r: r["run"]) if r["question"] == "q02" and not r["correct"])
     runs_said = ", ".join(w(x) for x in g["runs"][:-1]) + " and " + w(g["runs"][-1])
-    replay_frames = sorted(p.stem for p in (ROOT / "video" / "build" / "scenes").glob("05_replay_*.html"))
+    scenes = json.loads((ROOT / "video" / "build" / "scenes.json").read_text(encoding="utf-8"))
+    live = json.loads((ROOT / "video" / "build" / "live.json").read_text(encoding="utf-8"))
+    lv = live.get("verdict")
+    live_end = ("which is right this time." if lv == live.get("expected") else f"which is wrong. The right answer is {SAY[live['expected']]}.")
+    # terminal frames share the first two thirds of the live segment, Spotlight screens the last third
+    nf, ns = len(live["frames"]), len(live["spot"])
+    live_scenes = [[n, 2.0 / nf] for n in live["frames"]] + [[n, 1.0 / ns] for n in live["spot"]]
 
     segs = [
         {"id": "hook", "scenes": ["01_hook"], "gap_after": 0.5,
-         "text": f"Same typhoon question, {w(b1['runs'])} runs, {answers(n1)}."},
+         "text": f"I asked my agent the same question {w(b1['runs'])} times, and got {w(n1)} different answers."},
         {"id": "what", "scenes": ["02_what"], "gap_after": 0.3,
-         "text": "We are Typhoon Desk, a one person team. We built Typhoon Desk, an agent that tells workers in Taiwan "
-                 "if they still go to work on a typhoon day."},
-        {"id": "who", "scenes": ["02_what"], "gap_after": 0.4,
-         "text": "It is for commuters, and for developers who debug tool calling agents with Sentry."},
+         "text": "I'm a one person team, and I built Typhoon Desk, an agent that tells workers in Taiwan "
+                 "if they must go in after a typhoon."},
+        {"id": "who", "scenes": ["02_who"], "gap_after": 0.4,
+         "text": "It's for commuters, and for developers who trace agents with Sentry."},
         {"id": "toc", "scenes": ["03_toc"], "gap_after": 0.6,
-         "text": "Next: one, a replay of the trace. Two, the fix. Three, the before and after numbers."},
+         "text": "Coming up: the agent running with its trace, the span where the answers split, and the fix."},
         {"id": "problem", "scenes": ["04_problem_1", "04_problem_2", "04_problem_3"], "gap_after": 0.6,
-         "text": f"On November first, 2024, the day after Typhoon Kong-rey, most of Taiwan went back to work. "
-                 f"Our copy of the notice still lists {w(na)} towns and villages closed. "
-                 "Under the labor rule, if offices are closed where you live, you may stay home, even if your office is open. "
-                 "And agents are not steady on repeats. In tau-bench, a GPT-4o agent got a retail task right "
-                 "in all eight tries less than a quarter of the time."},
-        {"id": "replay", "scenes": replay_frames, "gap_after": 0.5,
-         "text": f"This is a replay of run {w(pick['run'])}, recorded on my machine. The invoke agent span holds the whole run. "
-                 "The first chat span asks for tools. Then come the execute tool spans: two place lookups, two closure lookups, and the labor rule. "
-                 "The closure result says Wulai offices are closed. "
-                 f"Then the last chat span answers: {SAY[pick['verdict']]}. That is wrong."},
-        {"id": "five_v1", "scenes": ["06_five_v1"], "gap_after": 0.5,
+         "text": f"On November first, 2024, after Typhoon Kong-rey, our copy of the notice still lists {w(na)} towns and villages closed. "
+                 "The labor rule says that if offices are closed where you live, you may stay home, even if your office is open. "
+                 "An agent has to get that right every time, not three times out of five."},
+        {"id": "live", "scenes": live_scenes, "gap_after": 0.5,
+         "text": "Here is a real run of version one on my machine, with the model's thinking time cut out. "
+                 "It looks up Wulai and Da'an, fetches the closure notice for both cities, and reads the labor rule. "
+                 "Each of those is an execute tool span. When the run ends, the trace lands in Sentry Spotlight. "
+                 f"The last chat span answers {SAY[lv]}, {live_end}"},
+        {"id": "rec", "scenes": ["06_rec_waterfall", "06_rec_answer"], "gap_after": 0.5,
+         "text": f"Now the recorded test runs. In run {w(pick['run'])}, the last chat span read the same tool results "
+                 f"and answered {SAY[pick['verdict']]}. That is wrong."},
+        {"id": "five_v1", "scenes": ["07_five_v1"], "gap_after": 0.5,
          "text": f"Here are all {w(b1['runs'])} runs. Runs {runs_said} got identical tool results, "
                  f"and still gave {answers(g['distinct_verdicts'])}. So the data was fine. "
                  "The split is in the final chat span, where the model applies the rule in words."},
-        {"id": "spotlight", "scenes": ["07_spotlight"], "gap_after": 0.5,
-         "text": "This is the same kind of trace in Sentry Spotlight on this machine, with token counts on every chat span."},
         {"id": "fix", "scenes": ["08_fix"], "gap_after": 0.5,
-         "text": "The fix moves the rule out of the model. Version two adds a check work day tool that applies the rule in code. "
-                 "The model finds the places and copies the verdict. If it writes something else, the code wins, "
-                 "and the trace records an override."},
+         "text": "The fix moves the rule out of the model. A new tool, check work day, applies it in code, "
+                 "and the model only finds the places and copies the verdict."},
         {"id": "five_v2", "scenes": ["09_five_v2"], "gap_after": 0.5,
-         "text": f"Same question, {w(b2['runs'])} runs on version two: {w(b2['correct_runs'])} of {w(b2['runs'])} right."},
+         "text": f"Same question, {w(b2['runs'])} runs on version two: {w(b2['correct_runs'])} of {w(b2['runs'])} right. "
+                 "That part is by design, because the tool and the scoring code use the same rule. "
+                 "What it shows is that the model no longer splits the answer."},
         {"id": "results", "scenes": ["10_results"], "gap_after": 0.6,
-         "text": f"Across the same {w(qn)} questions, {w(rpq)} runs each, version one got {w(v1['correct_runs'])} of {w(v1['runs'])} right. "
-                 f"Version two got {w(v2['correct_runs'])}. With no tools at all, {w(base['correct_runs'])}, "
-                 f"mostly by answering may stay home without looking anything up. "
-                 f"Version two reads more input tokens, because it makes one more model call, and writes fewer output tokens."},
+         "text": f"Across {w(qn)} questions, {w(rpq)} runs each, version one got {w(v1['correct_runs'])} of {w(v1['runs'])} right, "
+                 f"version two {w(v2['correct_runs'])}, and the same model with no tools {w(base['correct_runs'])}. "
+                 "Version two reads more input tokens, because it makes one more model call."},
         {"id": "limits", "scenes": ["11_limits"], "gap_after": 0.6,
          "text": "The limit: this is a small sample on one local seven B model, "
-                 "and the closure file is a simplified copy of the official notice."},
-        {"id": "close", "scenes": ["12_close"], "gap_after": 3.5,
+                 "and the closure file is a simplified copy of the notice."},
+        {"id": "close", "scenes": ["12_close"], "gap_after": 3.0,
          "text": f"One question gave {answers(n1)} before the fix, and {answers(n2)} after. "
-                 "Next, I will run all sixteen questions, ten times each, into Sentry cloud. "
+                 "Next, I'll run all sixteen questions, ten times each, into Sentry cloud. "
                  "The code and the write up are linked in the post."},
     ]
+    names = {x if isinstance(x, str) else x[0] for sg in segs for x in sg["scenes"]}
+    missing = names - set(scenes)
+    if missing:
+        sys.exit(f"scenes not rendered: {sorted(missing)}")
     out = ROOT / "video" / "build" / "narration.json"
     out.write_text(json.dumps(segs, indent=1, ensure_ascii=False), encoding="utf-8")
     print(sum(len(s["text"].split()) for s in segs), "words")

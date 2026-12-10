@@ -39,6 +39,8 @@ The grader in `tools.py` uses the same rule code. So in v2 a wrong answer can on
 
 Small sample. v2 reads more input tokens because the model calls `lookup_place` and `check_work_day` in separate turns (3 model calls per run against 2.4). The seconds are not a fair comparison: v1 ran while the machine was busy with other jobs, v2 ran later when it was quieter.
 
+The v2 right-answer count is guaranteed by the design, not earned by the model: `check_work_day` and the grader both call `truth()` in `typhoon_desk/tools.py`, so v2 is right whenever the model passes the right places. What these 10 runs measure is that the model no longer causes a split. It called `check_work_day` with the right places and copied the verdict every time, and the guard never fired.
+
 ## Found after the v2 runs
 
 The `check_work_day` span of v2 q02 run 1 shows the model passing `"village": "無"` ("none") and listing home and work again under `route`. Neither changed a verdict here. `check_work_day` now treats "無", "none" and "null" as no village. This change came after the recorded runs, so it is not part of the numbers above.

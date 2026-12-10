@@ -6,7 +6,7 @@ const path = require('path');
   const browser = await puppeteer.launch({ executablePath: process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
     headless: 'new', args: ['--no-sandbox', '--force-color-profile=srgb', '--lang=en-US', '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights,LocalNetworkAccessPermissionPrompt'], userDataDir: process.env.CHROME_PROFILE || require('os').tmpdir() + '/typhoon-desk-render' });
   const page = await browser.newPage();
-  await page.setViewport({ width: +w, height: +h, deviceScaleFactor: 1 });
+  await page.setViewport({ width: +w, height: +h, deviceScaleFactor: +(process.env.DSF || 1) });
   for (let i = 0; i < rest.length; i += 2) {
     const out = rest[i], src = rest[i + 1];
     const url = /^https?:/.test(src) ? src : 'file:///' + path.resolve(src).replace(/\\/g, '/');

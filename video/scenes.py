@@ -18,7 +18,9 @@ R = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
 QS = {q["id"]: q for q in json.loads((ROOT / "eval" / "questions.json").read_text(encoding="utf-8"))}
 STORY_Q = "q02"
 LABEL = {"NO_WORK": "NO WORK", "MAY_STAY_HOME": "MAY STAY HOME", "WORK": "WORK", None: "NO ANSWER", "None": "NO ANSWER"}
-CHAPTERS = ["Problem", "Trace replay", "The fix", "Before / after"]
+CHAPTERS = ["Problem", "Live run", "The split", "The fix", "Before / after"]
+LIVE = ROOT / "video" / "build" / "live"
+IMG = ROOT / "docs" / "img"
 
 
 def esc(s):
@@ -41,7 +43,7 @@ p,li{font:400 27px/1.45 "Segoe UI";color:#d9d2c4;margin:0 0 12px}
 .mono{font-family:Consolas,monospace}
 .dim{color:#9d93b8}.ok{color:#3fb8a0}.bad{color:#e1567c}.amber{color:#f1b71c}
 .src{position:absolute;left:80px;bottom:30px;font:400 16px Consolas,monospace;color:#8a82a6}
-.replay{position:absolute;right:30px;top:46px;font:700 15px Consolas;color:#14121f;background:#f1b71c;padding:4px 10px;border-radius:3px}
+.replay{position:absolute;right:30px;bottom:8px;font:700 15px Consolas;color:#14121f;background:#f1b71c;padding:4px 10px;border-radius:3px}
 .tree{font:400 22px/1.0 Consolas,monospace;margin-top:6px}
 .sp{display:flex;align-items:center;height:44px}
 .sp .nm{width:520px;white-space:nowrap;overflow:hidden}
@@ -54,13 +56,28 @@ table{border-collapse:collapse;font:400 24px "Segoe UI"}
 td,th{padding:10px 18px;border-bottom:1px solid #2c2741;text-align:left}
 th{color:#9d93b8;font-weight:600}
 td.n{text-align:right;font-family:Consolas,monospace}
-.grid .row{display:flex;align-items:center;height:56px;font:400 20px Consolas}
-.grid .lab{width:80px;color:#9d93b8}
-.chip{display:inline-block;padding:5px 9px;margin-right:6px;border-radius:3px;background:#2a2540;color:#f2eee6;font:400 17px Consolas}
+.grid .row{display:flex;align-items:center;height:62px;font:400 24px Consolas}
+.grid .lab{width:96px;color:#9d93b8}
+.chip{display:inline-block;padding:6px 10px;margin-right:6px;border-radius:3px;background:#2a2540;color:#f2eee6;font:400 20px Consolas}
 .chip.t{border-left:5px solid #f1b71c}.chip.err{border-left-color:#e1567c;color:#e1567c}.chip.c{border-left:5px solid #6c5fc7}
-.verd{margin-left:auto;font:700 22px Consolas;width:230px;text-align:right}
+.verd{margin-left:auto;font:700 26px Consolas;width:260px;text-align:right}
 .toc{font:600 40px/1.7 "Segoe UI"}
 .credit{font:400 22px/1.6 "Segoe UI";color:#b9b0d6}
+.center{position:absolute;inset:34px 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px}
+.mid{position:absolute;inset:34px 0 0 0;display:flex;flex-direction:column;justify-content:center;padding:0 90px}
+.cards{display:flex;gap:16px;margin-top:34px}
+.card{width:206px;height:170px;border-radius:12px;background:#211c30;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid #3a3352}
+.card .r{font:600 22px Consolas;color:#9d93b8;margin-bottom:12px}.card .a{font:800 30px/1.1 "Segoe UI"}
+.card.ok{border-color:#3fb8a0}.card.ok .a{color:#3fb8a0}.card.bad{border-color:#e1567c}.card.bad .a{color:#e1567c}
+.win{position:absolute;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55);border:1px solid #3a3352;background:#fff}
+.win .bar{height:26px;background:#2a2540;display:flex;align-items:center;padding:0 12px;gap:7px;font:13px Consolas;color:#b9b0d6}
+.win .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.win .shot{position:relative}.win .shot img{display:block;width:100%}
+.hl{position:absolute;border:4px solid #f1b71c;border-radius:6px;box-shadow:0 0 0 2000px rgba(20,18,31,.35)}
+.cap{position:absolute;left:0;right:0;text-align:center;font:700 30px "Segoe UI";color:#f2eee6}
+.term{background:#0f0d18;color:#e8e3f3;font:400 17px/1.55 Consolas,monospace;padding:14px 18px;height:100%;box-sizing:border-box;white-space:pre-wrap}
+.term .t{color:#8a82a6}.term .y{color:#f1b71c}.term .p{color:#a99cf5}.term .g{color:#3fb8a0}.term .r{color:#e1567c}
+.badge{position:absolute;right:30px;top:46px;font:700 16px Consolas;color:#14121f;background:#f1b71c;padding:5px 12px;border-radius:4px}
 """
 
 
@@ -141,6 +158,56 @@ def five_grid(v, qid, note, good=False):
             f'<div class="grid">{"".join(rows)}</div><div class="note{" good" if good else ""}">{note}</div>')
 
 
+def window(img, left, top, width, title, box=None):
+    """A browser-like frame around a real screenshot. box = (x, y, w, h) in % of the image, drawn as a highlight."""
+    hl = f'<div class="hl" style="left:{box[0]}%;top:{box[1]}%;width:{box[2]}%;height:{box[3]}%"></div>' if box else ""
+    return (f'<div class="win" style="left:{left}px;top:{top}px;width:{width}px"><div class="bar"><i style="background:#e1567c"></i>'
+            f'<i style="background:#f1b71c"></i><i style="background:#3fb8a0"></i>&nbsp;{esc(title)}</div>'
+            f'<div class="shot"><img src="{Path(img).as_uri()}">{hl}</div></div>')
+
+
+def term_lines(events):
+    """Terminal text for a live run, one entry per event, from the real event log (times are real)."""
+    out = []
+    for e in events:
+        t = f'<span class="t">[{int(e["t"]) // 60}:{int(e["t"]) % 60:02d}]</span> '
+        k = e["kind"]
+        if k == "ask":
+            out.append(f'<span class="p">$</span> python video/live_run.py {esc(e["version"])} q02')
+            out.append(t + f'ask {esc(e["version"])}: {esc(e["question"])}')
+        elif k == "chat_start":
+            out.append(t + '<span class="p">chat</span> model call, waiting for the model ...')
+        elif k == "chat_end":
+            if e["tool_calls"]:
+                out.append(t + f'<span class="p">chat</span> {e["input_tokens"]:,} in / {e["output_tokens"]} out, asks for: {esc(", ".join(e["tool_calls"]))}')
+            else:
+                v = (e.get("content") or "").strip().splitlines()[-1] if e.get("content") else "(empty)"
+                out.append(t + f'<span class="p">chat</span> {e["input_tokens"]:,} in / {e["output_tokens"]} out, answer ends: <span class="y">{esc(v)}</span>')
+        elif k == "tool_start":
+            a = e["args"].get("query") or e["args"].get("county") or ""
+            out.append(t + f'<span class="y">execute_tool</span> {esc(e["name"])}({esc(a)})')
+        elif k == "tool_end":
+            r = e["result"]
+            if isinstance(r, dict) and "error" in r:
+                txt = f'<span class="r">error: {esc(str(r["error"])[:60])}</span>'
+            elif e["name"] == "lookup_place":
+                m = (r.get("matches") or [r])[0] if isinstance(r, dict) else {}
+                txt = esc(" ".join(str(m.get(x) or "") for x in ("county", "town")).strip() or "ok")
+            elif e["name"] == "get_closures":
+                shut = [x["area"] for x in (r.get("exceptions") or []) if x["kind"] != "school" and x["level"] == "work_and_class"]
+                txt = esc(f'{r.get("county")} open, offices closed in: {", ".join(shut)}' if shut else f'{r.get("county")} open, no office closures')
+            elif e["name"] == "check_work_day":
+                txt = esc(f'verdict {r.get("verdict")}')
+            else:
+                txt = "rule text returned"
+            out[-1] += f'  <span class="g">-&gt; {txt}</span>'
+        elif k == "done":
+            out.append(t + f'run finished, verdict <span class="y">{esc(e["verdict"])}</span>')
+        elif k == "flushed":
+            out.append(t + 'trace sent to Sentry Spotlight (localhost:8969)')
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("*.html"):
@@ -148,93 +215,113 @@ def main():
     S = R["versions"]
     v1, v2, base = S["v1"], S.get("v2"), S.get("no_tools")
     bq1 = R["by_question"]["v1"][STORY_Q]
-    vc = bq1["verdicts"]
     scenes = []
 
-    # 1 hook
-    verdict_txt = " &nbsp;/&nbsp; ".join(f'<span class="{"ok" if k == bq1["expected"] else "bad"}">{esc(LABEL[k])} x{n}</span>' for k, n in vc.items())
-    scenes.append(page("01_hook", f'<div style="margin-top:120px"><h1>Same question. Same model.<br>{bq1["runs"]} runs.</h1>'
-                                  f'<p style="font-size:38px;margin-top:30px">{verdict_txt}</p></div>'))
-    # 2 what + team
-    scenes.append(page("02_what", '<div style="margin-top:90px"><h1>Typhoon Desk</h1>'
-                                  '<p style="font-size:32px">A small tool-calling agent that tells a worker in Taiwan<br>'
-                                  'whether they must go to work on a typhoon day.</p>'
-                                  '<p class="dim">Traced with Sentry: invoke_agent, chat and execute_tool spans.</p>'
-                                  '<p style="margin-top:40px">For commuters reading closure notices,<br>and for developers who debug tool-calling agents.</p></div>'))
+    # 1 hook: the five v1 answers, big and centered
+    cards = "".join(f'<div class="card {"ok" if r["correct"] else "bad"}"><div class="r">run {r["run"]}</div>'
+                    f'<div class="a">{esc(LABEL.get(r["verdict"], r["verdict"]))}</div></div>' for r in runs_of("v1", STORY_Q))
+    scenes.append(page("01_hook", f'<div class="center"><h1 style="font-size:58px">Same question. Same agent.<br>'
+                                  f'{bq1["runs"]} runs, <span class="amber">{len(bq1["verdicts"])} different answers.</span></h1>'
+                                  f'<div class="cards">{cards}</div>'
+                                  f'<p class="dim" style="margin-top:26px;font-size:22px">{esc(QS[STORY_Q]["text"])}</p></div>'))
+    # 2 what / who: the real Spotlight trace in a window
+    wf = IMG / "spotlight_v1_q02_r1_waterfall.png"
+    scenes.append(page("02_what", '<div class="cap" style="top:40px">Typhoon Desk <span class="dim" style="font-weight:400">· a tool-calling agent, traced with Sentry</span></div>'
+                       + window(wf, 170, 96, 940, "Sentry Spotlight · localhost:8969 · recorded run")))
+    scenes.append(page("02_who", '<div class="cap" style="top:40px">For commuters, and for developers who trace agents</div>'
+                       + window(wf, 170, 96, 940, "Sentry Spotlight · localhost:8969 · recorded run", box=(48.7, 33, 51.3, 31))))
     # 3 toc
-    scenes.append(page("03_toc", '<div style="margin-top:110px"><h2 class="dim">Next</h2>'
-                                 '<div class="toc">1&nbsp; A replay of the trace<br>2&nbsp; The fix<br>3&nbsp; Before and after numbers</div></div>'))
+    scenes.append(page("03_toc", '<div class="center"><h2 class="dim" style="font-size:34px">Coming up</h2>'
+                                 '<div class="toc" style="text-align:left;font-size:44px">1&nbsp; The agent running, with its trace<br>'
+                                 '2&nbsp; The span where the answers split<br>3&nbsp; The fix, before and after</div></div>'))
     # 4 problem
     nc, na, no = closed_areas()
-    paras = [f'<p>Most of Taiwan went back to work. Our copy of the notice still lists <b class="amber">{na} towns and villages</b> closed across {no} counties, plus <b class="amber">{nc}</b> county closed whole.</p>',
-             '<p>Labor Ministry rule, point 6: if offices are closed where you <b>live</b> or must pass through, you may stay home even if your office is open.</p>',
-             '<p>Agents are also inconsistent on repeats. In tau-bench (2024), a GPT-4o agent got a retail task right in all 8 tries less than 25% of the time.</p>']
+    paras = [f'<p style="font-size:32px">Most of Taiwan went back to work, but our copy of the notice still lists <b class="amber">{na} towns and villages</b> closed.</p>',
+             '<p style="font-size:32px">Labor rule, point 6: offices closed where you <b>live</b>? You may stay home, even if your office is open.</p>',
+             '<p style="font-size:32px">An agent has to get that right <b class="amber">every time</b>, not 3 times out of 5.</p>']
     for k in range(1, 4):
-        body = "".join(x if i < k else x.replace("<p>", '<p style="visibility:hidden">', 1) for i, x in enumerate(paras))
-        scenes.append(page(f"04_problem_{k}", '<h2>1 November 2024, the day after Typhoon Kong-rey</h2>' + body, chapter=0,
-                           source="Sources: DGPA closure notice 2024-11-01 (simplified copy in data/) · MOL FL049533 point 6 · Yao et al. 2024, arXiv 2406.12045"))
-    # 5 replay frames of one wrong v1 run
-    wrong = [r for r in runs_of("v1", STORY_Q) if not r["correct"]]
-    pick = (wrong or runs_of("v1", STORY_Q))[0]
-    _, n, total, tx = span_rows("v1", STORY_Q, pick["run"])
-    rec = datetime.fromisoformat(tx["start_timestamp"].replace("Z", "+00:00")).astimezone().strftime("%Y-%m-%d")
-    tag = f"REPLAY of a recorded run · {rec} · real time {total:.0f} s"
-    for i in range(1, n + 1):
-        rows, _, _, _ = span_rows("v1", STORY_Q, pick["run"], upto=i)
-        note = ""
-        if i == n:
-            note = (f'<div class="note">Tool results said Wulai offices were closed. The last chat span answered '
-                    f'<b class="bad">{esc(LABEL[pick["verdict"]])}</b>. Right answer: <b class="ok">{esc(LABEL[pick["expected"]])}</b>.</div>')
-        scenes.append(page(f"05_replay_{i:02d}", f'<h2>v1 · {STORY_Q} · run {pick["run"]}</h2><div class="tree">{rows}</div>{note}',
-                           chapter=1, replay=tag))
-    # 6 five runs v1
+        body = "".join(x if i < k else x.replace("<p ", '<p class="hide" ', 1).replace('class="hide" style="', 'style="visibility:hidden;', 1) for i, x in enumerate(paras))
+        scenes.append(page(f"04_problem_{k}", f'<div class="mid"><h2 style="font-size:44px">1 November 2024, the day after Typhoon Kong-rey</h2>{body}</div>', chapter=0,
+                           source="Sources: DGPA closure notice 2024-11-01 (simplified copy in data/) · Ministry of Labor FL049533 point 6"))
+    # 5 live run: terminal frames from the real event log, then the real Spotlight screens of that run
+    ev_file = LIVE / "v1_q02.events.json"
+    live = {"frames": [], "spot": []}
+    if ev_file.exists():
+        events = json.loads(ev_file.read_text(encoding="utf-8"))
+        lines = term_lines(events)
+        real = events[-1]["t"]
+        day = datetime.fromtimestamp(ev_file.stat().st_mtime).strftime("%Y-%m-%d")
+        badge = f"REAL RUN · {day} · model waits cut, real time {int(real) // 60}:{int(real) % 60:02d}"
+        n0 = 2
+        for i in range(n0, len(lines) + 1):
+            term = "<br>".join(lines[:i])
+            name = f"05_live_{i:02d}"
+            scenes.append(page(name, f'<div class="win" style="left:70px;top:90px;width:1140px;height:590px"><div class="bar"><i style="background:#e1567c"></i>'
+                                     f'<i style="background:#f1b71c"></i><i style="background:#3fb8a0"></i>&nbsp;terminal · typhoon-desk</div>'
+                                     f'<div class="term">{term}</div></div>', chapter=1, replay=badge))
+            live["frames"].append(name)
+        shots = sorted((LIVE / "spot_v1b").glob("*.png"))
+        # (caption, highlight box in % of the screenshot)
+        want = {"list_arrived": ("the trace arrives", (17.5, 18, 30, 8)),
+                "waterfall": ("chat, five execute_tool spans, then chat", (48.9, 74, 51, 26)),
+                "span": ("the last chat span read 1,301 input tokens", (49.5, 40, 50, 19)),
+                "span_detail": ("and answered VERDICT: MAY_STAY_HOME", (48.6, 44, 51.4, 12))}
+        for k, (title, box) in want.items():
+            sh = next((x for x in shots if x.stem.split("_", 1)[1] == k), None)
+            if sh:
+                name = f"05_spot_{k}"
+                scenes.append(page(name, f'<div class="cap" style="top:44px;font-size:24px">Sentry Spotlight, the same live run: {esc(title)}</div>'
+                                         + window(sh, 190, 92, 900, "Sentry Spotlight · localhost:8969", box=box), chapter=1, replay=badge))
+                live["spot"].append(name)
+        live["verdict"] = next(e["verdict"] for e in events if e["kind"] == "done")
+        live["expected"] = events[0].get("expected")
+        live["real_s"] = real
+    (ROOT / "video" / "build" / "live.json").write_text(json.dumps(live, indent=1), encoding="utf-8")
+    # 6 the recorded wrong run, real Spotlight screens
+    resp = IMG / "spotlight_v1_q02_r1_final_chat_response.png"
+    scenes.append(page("06_rec_waterfall", '<div class="cap" style="top:44px;font-size:24px">Recorded v1 run 1 in Spotlight: two chat spans, five tool spans</div>'
+                       + window(wf, 190, 92, 900, "Sentry Spotlight · recorded run", box=(48.7, 40, 51.3, 60)), chapter=2, replay="RECORDED RUN"))
+    scenes.append(page("06_rec_answer", '<div class="cap" style="top:44px;font-size:24px">Its last chat span answers <span class="bad">VERDICT: WORK</span>. Right answer: <span class="ok">MAY STAY HOME</span></div>'
+                       + window(resp, 120, 100, 1040, "Sentry Spotlight · recorded run · last chat span", box=(48.6, 62, 51.4, 13)), chapter=2, replay="RECORDED RUN"))
+    # 7 five runs v1
     g = bq1["largest_group_identical_tool_results"]
     runs_txt = ", ".join(str(x) for x in g["runs"][:-1]) + " and " + str(g["runs"][-1])
-    note = (f'Runs {runs_txt} got identical tool results, byte for byte, and still gave {g["distinct_verdicts"]} different answers. '
-            'The split is in the final chat span, where the model applies the rule in words.')
-    scenes.append(page("06_five_v1", five_grid("v1", STORY_Q, note), chapter=1, replay="REPLAY of recorded runs"))
-    # 7 spotlight screenshot slot (filled by render step)
-    scenes.append(page("07_spotlight", '<img src="../../spotlight_trace.png" style="position:absolute;left:0;top:34px;width:1280px;height:686px;object-fit:cover;object-position:left top">',
-                       chapter=1, replay="Sentry Spotlight, local, recorded run"))
+    note = (f'Runs {runs_txt}: identical tool results, {g["distinct_verdicts"]} different answers. '
+            'The split is in the final chat span.')
+    scenes.append(page("07_five_v1", f'<div class="mid">{five_grid("v1", STORY_Q, note)}</div>', chapter=2, replay="RECORDED RUNS"))
     # 8 fix
-    scenes.append(page("08_fix", '<h2>The fix: move the rule out of the model</h2>'
-                       '<p>v2 adds one tool, <span class="mono amber">check_work_day</span>. It applies point 6 in code.</p>'
-                       '<p>The model finds the places, calls the tool, and copies its verdict.</p>'
-                       '<p>If the model writes a different verdict, the code verdict wins, and the trace gets '
-                       '<span class="mono amber">typhoon_desk.verdict_override</span>.</p>', chapter=2))
+    scenes.append(page("08_fix", '<div class="mid"><h2 style="font-size:46px">The fix: move the rule out of the model</h2>'
+                       '<p style="font-size:32px">New tool <span class="mono amber">check_work_day</span> applies point 6 in code.</p>'
+                       '<p style="font-size:32px">The model finds the places and copies the verdict.</p></div>', chapter=3))
     if v2:
         bq2 = R["by_question"]["v2"][STORY_Q]
         ok2 = bq2["correct_runs"]
-        scenes.append(page("09_five_v2", five_grid("v2", STORY_Q, f'{ok2} of {bq2["runs"]} runs right, {len(bq2["verdicts"])} answer{"s" if len(bq2["verdicts"]) > 1 else ""}. The verdict now comes from check_work_day.', good=ok2 == bq2["runs"]),
-                           chapter=2, replay="REPLAY of recorded runs"))
-        # 10 results table
+        scenes.append(page("09_five_v2", '<div class="mid">' + five_grid("v2", STORY_Q, f'{ok2} of {bq2["runs"]} right by design: the tool and the grader use the same rule. '
+                                                             'What changed: the model no longer splits the answer.', good=True) + '</div>',
+                           chapter=3, replay="RECORDED RUNS"))
         cols = [("v1", v1), ("v2", v2)] + ([("no tools", base)] if base else [])
+
         def row(label, f):
             return f"<tr><td>{label}</td>" + "".join(f'<td class="n">{f(s)}</td>' for _, s in cols) + "</tr>"
-        tbl = ("<table><tr><th></th>" + "".join(f"<th>{c}</th>" for c, _ in cols) + "</tr>"
+        tbl = ("<table style='font-size:30px'><tr><th></th>" + "".join(f"<th>{c}</th>" for c, _ in cols) + "</tr>"
                + row("Right answers", lambda s: f'{s["correct_runs"]} / {s["runs"]}')
-               + row("Questions with one answer in all runs", lambda s: f'{s["questions_same_verdict_every_run"]} / {s["questions"]}')
+               + row("Questions with one answer", lambda s: f'{s["questions_same_verdict_every_run"]} / {s["questions"]}')
                + row("Model calls per run", lambda s: f'{s["chat_calls_mean"]}')
                + row("Input tokens per run", lambda s: f'{s["input_tokens_mean"]:,}')
-               + row("Output tokens per run", lambda s: f'{s["output_tokens_mean"]:,}')
                + "</table>")
         qn = len(R["sample"]["v1"]["questions"])
         rpq = max(R["sample"]["v1"]["runs_per_question"].values())
-        scenes.append(page("10_results", f'<h2>Same {qn} questions, {rpq} runs each</h2>{tbl}'
-                           f'<p class="dim" style="margin-top:22px;font-size:21px">Computed by scripts/report.py from the exported traces (results.json). Seconds are left out: v1 and v2 ran under different load on a shared machine.</p>',
-                           chapter=3))
-        # 11 limits
-        scenes.append(page("11_limits", '<h2>Limits</h2>'
-                           f'<p>Small sample: {qn} questions x {rpq} runs per version.</p>'
-                           '<p>One local model (Qwen2.5-7B-Instruct, 4-bit) on a shared GPU, so the seconds are slow.</p>'
-                           '<p>The closure file is a simplified copy of the official notice.</p>', chapter=3))
-    # 12 close
-    scenes.append(page("12_close", '<div style="margin-top:70px"><h1>Typhoon Desk</h1>'
-                       '<p style="font-size:30px">Next: run all 16 questions, ten times each, into Sentry cloud.</p>'
+        scenes.append(page("10_results", f'<div class="mid"><h2 style="font-size:44px">Same {qn} questions, {rpq} runs each</h2>{tbl}'
+                           f'<p class="dim" style="margin-top:22px;font-size:20px">From scripts/report.py over the exported traces (results.json).</p></div>', chapter=4))
+        scenes.append(page("11_limits", '<div class="mid"><h2 style="font-size:46px">Limits</h2>'
+                           f'<p style="font-size:32px">{qn} questions x {rpq} runs per version. One local 7B model.</p>'
+                           '<p style="font-size:32px">The closure file is a simplified copy of the notice.</p></div>', chapter=4))
+    scenes.append(page("12_close", '<div class="center"><h1>Typhoon Desk</h1>'
+                       f'<p style="font-size:34px">{len(bq1["verdicts"])} answers before the fix, 1 after.</p>'
+                       '<p style="font-size:30px">Next: all 16 questions, ten runs each, into Sentry cloud.</p>'
                        '<p style="font-size:30px">Code and write-up: links in the post.</p>'
-                       '<p class="credit" style="margin-top:60px">Narration: synthetic voice (Kokoro TTS, voice af_heart).<br>'
-                       'Model: Qwen2.5-7B-Instruct via llama.cpp. Tracing: sentry-sdk, Sentry Spotlight.<br>'
-                       'Screens are replays of recorded runs.</p></div>'))
+                       '<p class="credit" style="margin-top:40px">Narration: synthetic voice (Kokoro TTS, voice af_heart).<br>'
+                       'Model: Qwen2.5-7B-Instruct via llama.cpp. Tracing: sentry-sdk, Sentry Spotlight.</p></div>'))
     (ROOT / "video" / "build" / "scenes.json").write_text(json.dumps(scenes, indent=1), encoding="utf-8")
     print(len(scenes), "scenes")
 

@@ -100,7 +100,7 @@ def write_script_md(segs, tl, path):
     lines = [
         "# Typhoon Desk demo 影片腳本",
         "",
-        "> 由 video/build.py 依實際旁白時間軸產生；每行是影片裡真的念出來的句子（英文旁白，字幕逐字）。畫面是錄好的 trace 重播，片中標示 REPLAY。",
+        "> 由 video/build.py 依實際旁白時間軸產生；每行是影片裡真的念出來的句子（英文旁白，字幕逐字）。示範段先放一次真實執行（終端機＋Spotlight 真畫面，剪掉等模型的時間並標示），再放錄好的評測 run（標示 RECORDED）。",
         "",
         f"## 開場｜0–{T['who'][1]:.0f}",
         f"問題：{txt['hook']}",
@@ -108,12 +108,12 @@ def write_script_md(segs, tl, path):
         f"團隊：{first('what')}",
         f"給誰：{txt['who']}",
         f"會看到：{txt['toc']}",
-        f"目錄：{txt['toc']}（字卡 03_toc，之後上方進度列 Problem / Trace replay / The fix / Before / after）",
+        f"目錄：{txt['toc']}（字卡 03_toc，{T['toc'][0]:.0f}–{T['toc'][1]:.0f} 秒；之後上方進度列 Problem / Live run / The split / The fix / Before / after）",
         f"## 問題｜{r('problem', 'problem')}",
         f"旁白：{txt['problem']}",
-        f"## 示範｜{r('replay', 'five_v2')}",
-        f"旁白：{' '.join(txt[i] for i in ('replay', 'five_v1', 'spotlight', 'fix', 'five_v2'))}",
-        "抓到錯：v1 第一次 run 的最後一個 chat span 答 WORK，正解 MAY_STAY_HOME（畫面紅字）。",
+        f"## 示範｜{r('live', 'five_v2')}",
+        f"旁白：{' '.join(txt[i] for i in ('live', 'rec', 'five_v1', 'fix', 'five_v2'))}",
+        "抓到錯：錄好的 v1 run 1 最後一個 chat span 答 VERDICT: WORK，正解 MAY_STAY_HOME（Spotlight 真畫面，黃框框住回答）。",
         f"## 結果｜{r('results', 'limits')}",
         f"旁白：{txt['results']} {txt['limits']}",
         f"## 收尾｜{r('close', 'close')}",
@@ -143,7 +143,8 @@ def main(out_dir, contest_dir=None):
     pairs = []
     for n in names:
         pairs += [str(png / f"{n}.png"), str(B / "scenes" / f"{n}.html")]
-    run(["node", str(ROOT / "video" / "render.js"), "1280", "720", *pairs])
+    # scenes are laid out at 1280x720 CSS pixels and rendered at 1.5x, so the video is 1920x1080
+    run(["node", str(ROOT / "video" / "render.js"), "1280", "720", *pairs], env={**os.environ, "DSF": "1.5"})
 
     # how long each scene stays on screen: a segment's scenes share its time, until the next segment starts
     total = tl["seconds"] + LEAD
@@ -152,14 +153,9 @@ def main(out_dir, contest_dir=None):
     shown = []
     for i, (seg, s0) in enumerate(zip(segs, starts)):
         s1 = starts[i + 1] if i + 1 < len(starts) else total
-        sc = seg["scenes"]
-        if seg["id"] == "replay":
-            # replay frames move with the narration; the last frame (the wrong answer) gets the last third
-            last = (s1 - s0) / 3
-            each = (s1 - s0 - last) / (len(sc) - 1)
-            shown += [(n, each) for n in sc[:-1]] + [(sc[-1], last)]
-        else:
-            shown += [(n, (s1 - s0) / len(sc)) for n in sc]
+        sc = [x if isinstance(x, list) else [x, 1.0] for x in seg["scenes"]]
+        wsum = sum(wt for _, wt in sc)
+        shown += [(n, (s1 - s0) * wt / wsum) for n, wt in sc]
     merged = []
     for n, d in shown:
         if merged and merged[-1][0] == n:

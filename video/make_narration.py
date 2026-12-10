@@ -17,7 +17,7 @@ from kokoro_onnx import Kokoro
 VOICE, SPEED = os.environ.get("KOKORO_VOICE", "af_heart"), 1.0
 segs = json.load(open(sys.argv[1], encoding="utf-8"))
 out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
-MODEL_DIR = Path(os.environ.get("KOKORO_DIR", r"E:\_tmp_claude\kokoro_model"))  # kokoro-v1.0.onnx and voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx releases
+MODEL_DIR = Path(os.environ.get("KOKORO_DIR", Path(__file__).resolve().parent / "kokoro_model"))  # kokoro-v1.0.onnx and voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx releases
 k = Kokoro(str(MODEL_DIR / "kokoro-v1.0.onnx"), str(MODEL_DIR / "voices-v1.0.bin"))
 
 def write(path, x, sr):

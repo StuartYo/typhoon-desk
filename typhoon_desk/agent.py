@@ -56,7 +56,7 @@ _client = None
 def client():
     global _client
     if _client is None:
-        _client = OpenAI(base_url=BASE_URL, api_key=os.environ.get("TD_LOCAL_KEY", "local-no-key"))
+        _client = OpenAI(base_url=BASE_URL, api_key=os.environ.get("TD_API_KEY") or os.environ.get("TD_LOCAL_KEY", "local-no-key"))
     return _client
 
 

@@ -10,3 +10,4 @@ runs/*.log
 runs/_ask/
 video/build/
 *.wav
+models/

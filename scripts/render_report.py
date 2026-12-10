@@ -69,21 +69,29 @@ def summary_rows(versions):
 
 def main(versions):
     sections = "".join(
-        f'<section><h2>{html.escape(v)}</h2><table class="runs">{table(v)}</table></section>' for v in versions)
+        f'<section><h2>{html.escape(v)}</h2><div class="scroll"><table class="runs">{table(v)}</table></div></section>' for v in versions)
     legend = "".join(f'<span class="c" style="--k:{c}">{n}</span>' for n, c in COLORS.items())
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Typhoon Desk: 5 runs per question</title>
 <style>
-:root{{--bg:#181225;--panel:#221a33;--line:#3a2f52;--text:#ece8f3;--dim:#a99fbd;--ok:#5cc08a;--bad:#ef6a6a}}
+:root{{--bg:#181225;--panel:#221a33;--line:#3a2f52;--text:#ece8f3;--dim:#a99fbd;--ok:#5cc08a;--bad:#ef6a6a;--cta:#f1b71c}}
 *{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,sans-serif}}
-main{{max-width:1180px;margin:0 auto;padding:28px 20px 60px}}
-h1{{font-size:24px;margin:0 0 6px}} h2{{font-size:17px;margin:28px 0 8px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}}
-p.lead{{color:var(--dim);margin:0 0 18px;max-width:780px}}
+main{{max-width:1500px;margin:0 auto;padding:28px 24px 60px}}
+.top{{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 40px;align-items:start}}
+@media (min-width:1100px){{.top{{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}}}
+h1{{font-size:26px;line-height:1.2;margin:0 0 10px}} h2{{font-size:17px;margin:28px 0 8px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}}
+p.lead{{color:var(--dim);margin:0 0 8px;max-width:640px;font-size:15px}}
+.actions{{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:16px 0 0}}
+a.cta{{display:inline-block;background:var(--cta);color:#181225;font-weight:700;font-size:17px;padding:12px 22px;border-radius:8px;text-decoration:none}}
+a.cta:hover,a.cta:focus-visible{{background:#ffd04d;outline:2px solid #fff;outline-offset:2px}}
+a.more{{color:var(--dim);font-size:14px}}
 table{{border-collapse:collapse;width:100%}} td,th{{padding:5px 8px;text-align:left;vertical-align:middle}}
-.sum{{max-width:620px;background:var(--panel);border:1px solid var(--line);border-radius:8px}}
+.scroll{{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}}
+.sum{{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:460px}}
 .sum th{{color:var(--dim);font-weight:600;border-bottom:1px solid var(--line)}} .sum td{{border-bottom:1px solid var(--line)}}
 .num{{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--dim)}}
+.runs{{min-width:640px}}
 .runs tr.qh th{{font-weight:600;padding-top:14px;border-bottom:1px solid var(--line)}}
 .qid{{font-family:Consolas,monospace;color:var(--dim);margin-right:6px}} .exp{{float:right;color:var(--dim);font-weight:400}}
 .run{{width:56px;color:var(--dim);font-family:Consolas,monospace;font-size:12px}}
@@ -92,15 +100,21 @@ table{{border-collapse:collapse;width:100%}} td,th{{padding:5px 8px;text-align:l
 .none{{color:var(--bad);font-size:12px}}
 tr.bad .v{{color:var(--bad);font-weight:600}} tr.ok .v{{color:var(--ok)}} .v{{width:130px;white-space:nowrap}}
 .legend{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}} .foot{{color:var(--dim);font-size:12px;margin:6px 0 0;max-width:620px}}
-@media (max-width:700px){{.exp{{float:none;display:block}} .runs .num{{display:none}} .v{{width:auto}} .sum td,.sum th{{padding:5px 6px}}}}
+@media (max-width:700px){{main{{padding:20px 14px 48px}} h1{{font-size:22px}}}}
 </style></head><body><main>
+<div class="top"><div>
 <h1>Typhoon Desk: the same question, five runs each</h1>
-<p class="lead">Each row is one agent run, rebuilt from the spans Sentry received (gen_ai.execute_tool). A cell is one tool call; red rows gave the wrong answer.
-{html.escape(R.get("note", ""))}</p>
-{summary_rows(versions)}
+<p class="lead">Each row is one agent run, rebuilt from its Sentry spans.</p>
+<p class="lead">A cell is one tool call. Red rows gave the wrong answer.</p>
+<p class="lead">{html.escape(R.get("note", ""))}</p>
+<div class="actions"><a class="cta" href="#runs">See the 5 runs side by side</a>
+<a class="more" href="../docs/TRACING.md">How the spans were recorded</a></div>
+</div><div>
+<div class="scroll">{summary_rows(versions)}</div>
 <p class="foot">Seconds are not a fair comparison between versions: v1 ran while the machine was busy with other jobs, v2 ran later when it was quieter.</p>
 <div class="legend">{legend}</div>
-{sections}
+</div></div>
+<div id="runs">{sections}</div>
 </main></body></html>"""
     (ROOT / "report" / "index.html").write_text(doc, encoding="utf-8")
     print("wrote report/index.html")
