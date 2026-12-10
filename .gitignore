@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+runs/_scratch/
+*.gguf
+*.mp4

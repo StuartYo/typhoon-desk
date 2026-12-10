@@ -1,0 +1,35 @@
+{
+  "_about": "Small gazetteer for the demo. Official names use 臺 (not 台). English names follow common romanisation.",
+  "places": [
+    {"county": "臺北市", "town": "大安區", "village": null, "en": ["Da'an", "Daan", "Da-an"]},
+    {"county": "臺北市", "town": "信義區", "village": null, "en": ["Xinyi District", "Xinyi"]},
+    {"county": "新北市", "town": "新店區", "village": null, "en": ["Xindian"]},
+    {"county": "新北市", "town": "板橋區", "village": null, "en": ["Banqiao"]},
+    {"county": "新北市", "town": "烏來區", "village": null, "en": ["Wulai"]},
+    {"county": "桃園市", "town": "中壢區", "village": null, "en": ["Zhongli"]},
+    {"county": "桃園市", "town": "大溪區", "village": null, "en": ["Daxi"]},
+    {"county": "桃園市", "town": "復興區", "village": null, "en": ["Fuxing"]},
+    {"county": "新竹縣", "town": "竹北市", "village": null, "en": ["Zhubei"]},
+    {"county": "新竹縣", "town": "尖石鄉", "village": "嘉樂村", "en": ["Jiale"]},
+    {"county": "新竹縣", "town": "尖石鄉", "village": "秀巒村", "en": ["Xiuluan"]},
+    {"county": "新竹縣", "town": "尖石鄉", "village": "玉峰村", "en": ["Yufeng"]},
+    {"county": "臺中市", "town": "西屯區", "village": null, "en": ["Xitun"]},
+    {"county": "臺中市", "town": "和平區", "village": null, "en": ["Heping", "Lishan"]},
+    {"county": "南投縣", "town": "埔里鎮", "village": null, "en": ["Puli"]},
+    {"county": "南投縣", "town": "信義鄉", "village": null, "en": ["Xinyi Township", "Xinyi"]},
+    {"county": "南投縣", "town": "仁愛鄉", "village": null, "en": ["Ren'ai", "Renai"]},
+    {"county": "嘉義縣", "town": "阿里山鄉", "village": null, "en": ["Alishan"]},
+    {"county": "高雄市", "town": "鳳山區", "village": null, "en": ["Fengshan"]},
+    {"county": "高雄市", "town": "六龜區", "village": null, "en": ["Liugui"]},
+    {"county": "宜蘭縣", "town": "羅東鎮", "village": null, "en": ["Luodong"]},
+    {"county": "宜蘭縣", "town": "蘇澳鎮", "village": "南強里", "en": ["Nanqiang"]},
+    {"county": "宜蘭縣", "town": "蘇澳鎮", "village": "永春里", "en": ["Yongchun"]},
+    {"county": "宜蘭縣", "town": "南澳鄉", "village": null, "en": ["Nan'ao", "Nanao"]},
+    {"county": "連江縣", "town": "南竿鄉", "village": null, "en": ["Nangan", "Matsu", "馬祖南竿", "馬祖"]}
+  ],
+  "counties_en": {
+    "臺北市": "Taipei City", "新北市": "New Taipei City", "桃園市": "Taoyuan City", "新竹縣": "Hsinchu County",
+    "臺中市": "Taichung City", "南投縣": "Nantou County", "嘉義縣": "Chiayi County", "高雄市": "Kaohsiung City",
+    "宜蘭縣": "Yilan County", "連江縣": "Lienchiang County (Matsu)"
+  }
+}

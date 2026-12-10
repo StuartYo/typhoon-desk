@@ -1,0 +1,53 @@
+{
+  "_about": "Work and class suspensions during Typhoon Kong-rey (2024). Simplified transcription of the DGPA page 'Natural disaster work and class suspension status' as published 2024-10-31 23:38:13 (copy: https://cbs.pec.com.tw/CBMS/System/Bulletin/DownloadAttachment/13), cross-checked with CNA 2024-10-30 (https://www.cna.com.tw/news/ahel/202410305003.aspx). Historical demo data. Do not use it to decide whether to go to work.",
+  "levels": {
+    "work_and_class": "offices and schools closed",
+    "class_only": "schools closed, offices open"
+  },
+  "dates": {
+    "2024-10-31": {
+      "default": "work_and_class",
+      "counties": {},
+      "note": "All 22 counties and cities suspended work and classes."
+    },
+    "2024-11-01": {
+      "default": "open",
+      "counties": {
+        "連江縣": {"status": "work_and_class", "exceptions": []},
+        "臺北市": {"status": "open", "exceptions": [
+          {"area": "私立立人國際國民中小學（小學部）", "kind": "school", "level": "class_only"}]},
+        "新北市": {"status": "open", "exceptions": [
+          {"area": "烏來區", "kind": "town", "level": "work_and_class"}]},
+        "桃園市": {"status": "open", "exceptions": [
+          {"area": "復興區", "kind": "town", "level": "work_and_class"}]},
+        "新竹縣": {"status": "open", "exceptions": [
+          {"area": "尖石鄉玉峰村", "kind": "village", "level": "work_and_class"},
+          {"area": "尖石鄉秀巒村", "kind": "village", "level": "work_and_class"},
+          {"area": "尖石鄉", "kind": "town", "level": "class_only"}]},
+        "臺中市": {"status": "open", "exceptions": [
+          {"area": "和平區", "kind": "town", "level": "work_and_class"}]},
+        "南投縣": {"status": "open", "exceptions": [
+          {"area": "信義鄉", "kind": "town", "level": "work_and_class"},
+          {"area": "仁愛鄉", "kind": "town", "level": "work_and_class"},
+          {"area": "水里鄉民和國民小學", "kind": "school", "level": "class_only"},
+          {"area": "南投縣立民和國民中學", "kind": "school", "level": "class_only"}]},
+        "嘉義縣": {"status": "open", "exceptions": [
+          {"area": "阿里山鄉", "kind": "town", "level": "work_and_class"}]},
+        "高雄市": {"status": "open", "exceptions": [
+          {"area": "六龜區", "kind": "town", "level": "work_and_class"},
+          {"area": "甲仙區", "kind": "town", "level": "work_and_class"},
+          {"area": "那瑪夏區", "kind": "town", "level": "work_and_class"},
+          {"area": "茂林區", "kind": "town", "level": "work_and_class"},
+          {"area": "桃源區", "kind": "town", "level": "work_and_class"}]},
+        "屏東縣": {"status": "open", "exceptions": [
+          {"area": "霧臺鄉", "kind": "town", "level": "work_and_class"},
+          {"area": "春日鄉士文村", "kind": "village", "level": "work_and_class"}]},
+        "宜蘭縣": {"status": "open", "exceptions": [
+          {"area": "蘇澳鎮南強里", "kind": "village", "level": "work_and_class"},
+          {"area": "蘇澳鎮朝陽里", "kind": "village", "level": "work_and_class"},
+          {"area": "南澳鄉", "kind": "town", "level": "work_and_class"}]}
+      },
+      "note": "Most counties back to normal. Only the listed towns, villages and schools stayed closed. Hualien and Taitung also had partial closures that are left out of this demo file."
+    }
+  }
+}
