@@ -9,7 +9,7 @@ cover_image: [COVER_IMAGE_URL]
 
 ## What I Built
 
-When a typhoon passes Taiwan, local governments announce which towns close offices and schools. The day after Typhoon Kong-rey (1 November 2024), most of the country went back to work, but our copy of the notice still lists {{closed_areas}} towns and villages closed. The Ministry of Labor rule (point 6) says that if offices are closed where you **live**, or somewhere you must pass through, you may stay home without penalty, even when your office is open. People ask each other this every typhoon season.
+When a typhoon passes Taiwan, local governments announce which towns close offices and schools. The day after Typhoon Kong-rey (1 November 2024), most of the country went back to work, but our copy of the [government notice](https://cbs.pec.com.tw/CBMS/System/Bulletin/DownloadAttachment/13) still lists {{closed_areas}} towns and villages closed. The Ministry of Labor rule ([point 6](https://laws.mol.gov.tw/FLAW/FLAWDAT0202.aspx?id=FL049533)) says that if offices are closed where you **live**, or somewhere you must pass through, you may stay home without penalty, even when your office is open. People ask each other this every typhoon season. Agents are also known to wobble on repeats: in [tau-bench](https://arxiv.org/abs/2406.12045) (2024), a GPT-4o agent got a retail task right in all 8 tries less than 25% of the time.
 
 **Typhoon Desk** is a small agent for that question: "I live in A and work in B. Do I have to go in on day D?" It answers with one of three verdicts: NO_WORK, MAY_STAY_HOME or WORK.
 
