@@ -1,0 +1,83 @@
+{
+ "question": "q02",
+ "run": 4,
+ "version": "v2",
+ "verdict": "MAY_STAY_HOME",
+ "steps": [
+  {
+   "tool": "lookup_place",
+   "args": {
+    "query": "Wulai"
+   },
+   "result": {
+    "query": "Wulai",
+    "matches": [
+     {
+      "county": "新北市",
+      "county_en": "New Taipei City",
+      "town": "烏來區",
+      "village": null,
+      "en": "Wulai"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "lookup_place",
+   "args": {
+    "query": "Da'an, Taipei"
+   },
+   "result": {
+    "query": "Da'an, Taipei",
+    "matches": [
+     {
+      "county": "臺北市",
+      "county_en": "Taipei City",
+      "town": "大安區",
+      "village": null,
+      "en": "Da'an"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "check_work_day",
+   "args": {
+    "date": "2024-11-01",
+    "home": {
+     "county": "新北市",
+     "town": "烏來區"
+    },
+    "work": {
+     "county": "臺北市",
+     "town": "大安區"
+    },
+    "route": []
+   },
+   "result": {
+    "date": "2024-11-01",
+    "home": {
+     "county": "新北市",
+     "town": "烏來區",
+     "village": null
+    },
+    "work": {
+     "county": "臺北市",
+     "town": "大安區",
+     "village": null
+    },
+    "route": [],
+    "levels": {
+     "work": "open",
+     "home": "work_and_class",
+     "route": []
+    },
+    "verdict": "MAY_STAY_HOME",
+    "why": "your workplace is open, but offices are closed where you live or on your commute (point 6, case 3)"
+   }
+  }
+ ],
+ "answer": "Your workplace is open, but offices are closed where you live or on your commute. VERDICT: MAY_STAY_HOME.",
+ "override": null,
+ "wall_s": 15.82
+}
